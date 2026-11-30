@@ -5,6 +5,10 @@
 
 ## SpectreGram — an x-ray for "lossless" audio files
 
+Spek told you whether your "lossless" files were fake. SpectreGram brings it back as a haunted desktop app that does the checking for you, across a whole folder.
+
+**Kiro features used:** spec-driven development (7 specs in `.kiro/specs/`), steering docs (3 in `.kiro/steering/`), an agent hook (SessionStart, in `.kiro/hooks/`), and Kiro workflows with a code-review loop. MCP, property-based testing and powers were not used.
+
 ### Inspiration
 
 In the 2000s, everybody I knew had a music collection they built by hand. We
@@ -25,6 +29,7 @@ putting it off. I still have plenty left to check.
 
 So I wanted to resurrect it: could a Kiro agent help me build something like
 Spek — and also automate the boring part, and add some fun?
+
 
 **Resurrection:** the dead technology is file-era audio inspection. Spek was the
 audiophile's x-ray: a desktop tool that showed whether a "lossless" download was
