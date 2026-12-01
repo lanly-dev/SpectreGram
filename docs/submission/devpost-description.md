@@ -12,10 +12,9 @@ SpectreGram, a haunted revival of Spek: drop in a "lossless" file and get its sp
 
 ## About the project (paste this into the Markdown box)
 
-<p align="center"><img src="https://raw.githubusercontent.com/lanly-dev/SpectreGram/main/docs/submission/devpost-icon.png" alt="SpectreGram icon: a ghost dissolving into spectrogram bars" width="120"></p>
+![SpectreGram icon](https://raw.githubusercontent.com/lanly-dev/SpectreGram/main/docs/submission/devpost-banner.png)
 
-<!-- If Devpost strips the HTML above, use this plain Markdown line instead (it will be left-aligned):
-![SpectreGram icon](https://raw.githubusercontent.com/lanly-dev/SpectreGram/main/docs/submission/devpost-icon.png) -->
+<!-- Devpost ignores HTML width/centering, so the icon is baked into a wide, transparent banner (700x130) with the ghost centered. -->
 
 **Spek showed whether your "lossless" files were fake. SpectreGram brings it back as a
 haunted desktop app that does the checking for you, across a whole folder.**
