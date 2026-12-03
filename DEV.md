@@ -647,6 +647,22 @@ a mirrored layout would break them. The saved Markdown report, the folder
 loading counter, the message-fit error and the export summary's
 `Spectrum style · Phase overlay on` suffix stay English.
 
+## Screenshots
+
+`docs/screenshots/color-*.png` are generated, one per palette, by a test-only
+screenshot mode in `electron/main.js` (inert in normal use). It opens a file,
+cycles the palette button and captures the whole window, title bar included, at
+981×541. Build first (`npm run build`), then:
+
+`sh
+SPECTREGRAM_SMOKE=1 SPECTREGRAM_SMOKE_FILE=<track> SPECTREGRAM_SMOKE_SHOTS=<out-dir> npx electron . --user-data-dir=<temp>
+`
+
+Options: `SPECTREGRAM_SMOKE_SHOTS_PALETTES=wraith,ghost` (a subset),
+`SPECTREGRAM_SMOKE_SHOTS_PHASE=1` (phase overlay on),
+`SPECTREGRAM_SMOKE_SHOTS_SIZE=1200x675` (another size). The window is kept on
+top while it captures the screen, so don't move other windows over it. Use a
+file with a neutral name: the title bar shows it.
 ## Packaging
 
 electron-builder configuration lives in the `build` key of

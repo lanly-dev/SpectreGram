@@ -672,11 +672,38 @@ async function runShotsSmoke() {
     : all;
   try {
     fs.mkdirSync(SMOKE_SHOTS, { recursive: true });
-    // Size the window so the capture lands at outW x outH device pixels.
-    const scale = screen.getDisplayMatching(mainWindow.getBounds()).scaleFactor || 1;
-    mainWindow.setBounds({ width: Math.round(outW / scale), height: Math.round(outH / scale) });
     mainWindow.setAlwaysOnTop(true);
     mainWindow.focus();
+    // Size the window so the visible frame (title bar + menu + page, without
+    // Windows' invisible resize borders) is exactly outW x outH device pixels.
+    const display = () => screen.getDisplayMatching(mainWindow.getBounds());
+    const sf = display().scaleFactor || 1;
+    const titleH = mainWindow.getContentBounds().y - mainWindow.getBounds().y;
+    mainWindow.setContentSize(Math.round(outW / sf), Math.round(outH / sf) - titleH);
+    mainWindow.center();
+    // The visible frame in device pixels, relative to its display.
+    const frameRect = () => {
+      const b = mainWindow.getBounds();
+      const c = mainWindow.getContentBounds();
+      const d = display();
+      const s = d.scaleFactor || 1;
+      return {
+        x: Math.round((c.x - d.bounds.x) * s),
+        y: Math.round((b.y - d.bounds.y) * s),
+        width: Math.round(c.width * s),
+        height: Math.round((c.y + c.height - b.y) * s),
+      };
+    };
+    // DPI rounding can leave the frame a pixel or two off; nudge it once.
+    await wait(300);
+    const r0 = frameRect();
+    if (r0.width !== outW || r0.height !== outH) {
+      const [cw, ch] = mainWindow.getContentSize();
+      mainWindow.setContentSize(
+        cw + Math.round((outW - r0.width) / sf),
+        ch + Math.round((outH - r0.height) / sf),
+      );
+    }
     // Park the pointer state: no crosshair/tooltip in the shots.
     await js(`document.getElementById('canvas-wrap')?.dispatchEvent(new MouseEvent('mouseleave'))`);
     if (SMOKE_SHOTS_PHASE) {
@@ -699,28 +726,34 @@ async function runShotsSmoke() {
       }
       await wait(500);
       let img = null;
-      let how = 'window';
+      let how = 'screen';
       try {
+        // Capture the whole display at native resolution and crop the window
+        // out of it, so the OS title bar is included (a window capture omits it).
+        const d = display();
+        const s = d.scaleFactor || 1;
         const sources = await desktopCapturer.getSources({
-          types: ['window'],
-          thumbnailSize: { width: outW, height: outH },
+          types: ['screen'],
+          thumbnailSize: { width: Math.round(d.size.width * s), height: Math.round(d.size.height * s) },
         });
-        const id = mainWindow.getMediaSourceId();
-        const src = sources.find((s) => s.id === id);
-        if (src && !src.thumbnail.isEmpty()) img = src.thumbnail;
+        const src = sources.find((x) => x.display_id === String(d.id)) || sources[0];
+        if (src && !src.thumbnail.isEmpty()) {
+          // Crop to exactly outW x outH from the frame's top-left, so a
+          // leftover sub-pixel difference trims the edge instead of stretching.
+          const r = frameRect();
+          img = src.thumbnail.crop({ x: r.x, y: r.y, width: Math.min(r.width, outW), height: Math.min(r.height, outH) });
+        }
       } catch (e) {
-        console.log('SHOT_WINDOW_CAPTURE_FAILED', String(e));
+        console.log('SHOT_SCREEN_CAPTURE_FAILED', String(e));
       }
-      if (!img) {
+      if (!img || img.isEmpty()) {
         how = 'page';
         img = await mainWindow.webContents.capturePage();
       }
       const size = img.getSize();
-      if (size.width !== outW || size.height !== outH) {
-        img = img.resize({ width: outW, height: outH, quality: 'best' });
-      }
       const file = path.join(SMOKE_SHOTS, `color-${name}.png`);
       fs.writeFileSync(file, img.toPNG());
+      // Never stretch: report the real size so a mismatch is visible.
       console.log('SHOT_OK', name, how, `${size.width}x${size.height}`, path.basename(file));
     }
   } catch (err) {
