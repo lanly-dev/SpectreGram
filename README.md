@@ -12,7 +12,7 @@ is packaged locally and is not deployed as a hosted web app.
 
 Built for **Kiroween 2026** — the *Resurrection* category.
 
-## The resurrection
+## 🧟 The resurrection
 Spek was the audiophile's x-ray: a desktop tool that showed you whether your
 "lossless" download was actually a transcoded MP3. Streaming killed the
 local-library world that needed it, and desktop installers got hard to
@@ -30,7 +30,7 @@ justify. SpectreGram brings the idea back, reimagined:
 > **Clean-room reimplementation.** Spek is GPL-3.0; SpectreGram is MIT. No Spek
 > code is used — only the idea. See `.kiro/steering/build-conventions.md`.
 
-## Features
+## 🎃 Features
 
 **Analysis**
 - Drop or open audio files (mp3, flac, wav, ogg, m4a, opus, aac, wma)
@@ -73,7 +73,7 @@ justify. SpectreGram brings the idea back, reimagined:
 - Haunted empty state (floating ghost + fog over the canvas)
 - Ghost playhead, cobweb corners, themed About card
 
-## Kiro signature — built spec-first with Kiro
+## 👻 Kiro signature — built spec-first with Kiro
 This project is built Kiro spec-first: requirements and design land in `/.kiro`
 before implementation code.
 
@@ -84,13 +84,13 @@ before implementation code.
 - `DEV.md` — development guide (scripts, dev loops, build, test, packaging)
 - `LICENSE` — MIT
 
-## Stack
+## 🕸️ Stack
 Vite + TypeScript (vanilla, no framework) · Canvas 2D · Web Audio
 `decodeAudioData` · STFT in a Web Worker · `fft.js` · Vitest · Electron +
 electron-builder for the desktop shell. Full locked requirements in
 `AGENTS.md`.
 
-## Run it
+## 🧪 Run it
 
 ```sh
 npm install
@@ -103,7 +103,7 @@ Gatekeeper will warn on first launch; that's expected.
 **Developing on this repo?** Run scripts, dev loops, build, test, and
 packaging details live in [DEV.md](./DEV.md).
 
-## Status
+## 🕯️ Status
 
 Functional and feature-complete for v1. Core features implemented and verified:
 - Analysis pipeline: decode → STFT (Web Worker, fft.js) → cutoff/verdict → Canvas render
@@ -119,7 +119,7 @@ Installers are unsigned (SmartScreen/Gatekeeper warnings expected on first launc
 
 See `AGENTS.md` for the full build log, open decisions, and acceptance status.
 
-## Future work
+## 🔮 Future work
 
 - **Smaller download.** The desktop build is large because Electron bundles a full
   browser (the portable exe is about 112 MB, about 366 MB unpacked). Trimming unused
@@ -135,6 +135,6 @@ See `AGENTS.md` for the full build log, open decisions, and acceptance status.
   those steps and running several files at once could use the idle CPU cores.
   Memory is the real limit, since one decoded 7-minute track takes about 250 MB.
 - **Signed builds.** The installers are unsigned, so SmartScreen and Gatekeeper warn.
-## License
+## 🦇 License
 MIT — see [LICENSE](./LICENSE). Spek is GPL-3.0 and is **not** a dependency of
 this codebase; only its concept is referenced.
