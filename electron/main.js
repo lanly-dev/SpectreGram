@@ -4,7 +4,17 @@
 // the renderer (Web Audio + module Web Worker), exactly as in the web build.
 // Spec: /.kiro/specs/electron-shell/
 
-import { app, BrowserWindow, dialog, ipcMain, Menu, net, protocol } from 'electron';
+import {
+  app,
+  BrowserWindow,
+  desktopCapturer,
+  dialog,
+  ipcMain,
+  Menu,
+  net,
+  protocol,
+  screen,
+} from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -49,6 +59,15 @@ const SMOKE_WALK_DELAY_MS = Number(process.env.SPECTREGRAM_SMOKE_WALK_DELAY_MS) 
 const SMOKE_MESSAGE = process.env.SPECTREGRAM_SMOKE_MESSAGE || '';
 // Ruler-seek smoke: after SMOKE_FILE's verdict, hover/click the time ruler and play from the cue.
 const SMOKE_SEEK = process.env.SPECTREGRAM_SMOKE_SEEK === '1';
+// Screenshot mode: after SMOKE_FILE's verdict, capture the whole window once per
+// palette into this folder as color-<palette>.png (docs/screenshots style).
+const SMOKE_SHOTS = process.env.SPECTREGRAM_SMOKE_SHOTS || '';
+// Optional: comma-separated palette names to capture (default: all six).
+const SMOKE_SHOTS_PALETTES = process.env.SPECTREGRAM_SMOKE_SHOTS_PALETTES || '';
+// Optional: turn the phase overlay on before capturing.
+const SMOKE_SHOTS_PHASE = process.env.SPECTREGRAM_SMOKE_SHOTS_PHASE === '1';
+// Optional: output image size in pixels, "WxH" (default 981x541, the existing screenshots).
+const SMOKE_SHOTS_SIZE = process.env.SPECTREGRAM_SMOKE_SHOTS_SIZE || '981x541';
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -639,6 +658,78 @@ function createWindow() {
   }
 }
 
+// --- Screenshot mode (env-gated; not reachable in normal use) ---------------
+// Captures the whole window (title bar and menu included, so the images match
+// the hand-taken ones in docs/screenshots) once per palette. Uses the OS window
+// capture via desktopCapturer; falls back to the page-only capturePage.
+async function runShotsSmoke() {
+  const js = (code) => mainWindow.webContents.executeJavaScript(code);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const [outW, outH] = SMOKE_SHOTS_SIZE.split('x').map(Number);
+  const all = ['spectrum', 'hellfire', 'ectoplasm', 'pumpkin', 'wraith', 'ghost'];
+  const wanted = SMOKE_SHOTS_PALETTES
+    ? SMOKE_SHOTS_PALETTES.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+    : all;
+  try {
+    fs.mkdirSync(SMOKE_SHOTS, { recursive: true });
+    // Size the window so the capture lands at outW x outH device pixels.
+    const scale = screen.getDisplayMatching(mainWindow.getBounds()).scaleFactor || 1;
+    mainWindow.setBounds({ width: Math.round(outW / scale), height: Math.round(outH / scale) });
+    mainWindow.setAlwaysOnTop(true);
+    mainWindow.focus();
+    // Park the pointer state: no crosshair/tooltip in the shots.
+    await js(`document.getElementById('canvas-wrap')?.dispatchEvent(new MouseEvent('mouseleave'))`);
+    if (SMOKE_SHOTS_PHASE) {
+      await js(`(() => { const b = document.getElementById('phase-btn');
+        if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); })()`);
+    }
+    await wait(900); // resize + repaint settle
+    for (const name of wanted) {
+      // Click the palette button until its label names the wanted palette.
+      let label = '';
+      for (let i = 0; i < all.length + 1; i++) {
+        label = await js(`(document.getElementById('palette-toggle') || {}).title || ''`);
+        if (label.toLowerCase().includes(name)) break;
+        await js(`document.getElementById('palette-toggle').click()`);
+        await wait(150);
+      }
+      if (!label.toLowerCase().includes(name)) {
+        console.log('SHOT_SKIP', name, 'palette not found; label =', label);
+        continue;
+      }
+      await wait(500);
+      let img = null;
+      let how = 'window';
+      try {
+        const sources = await desktopCapturer.getSources({
+          types: ['window'],
+          thumbnailSize: { width: outW, height: outH },
+        });
+        const id = mainWindow.getMediaSourceId();
+        const src = sources.find((s) => s.id === id);
+        if (src && !src.thumbnail.isEmpty()) img = src.thumbnail;
+      } catch (e) {
+        console.log('SHOT_WINDOW_CAPTURE_FAILED', String(e));
+      }
+      if (!img) {
+        how = 'page';
+        img = await mainWindow.webContents.capturePage();
+      }
+      const size = img.getSize();
+      if (size.width !== outW || size.height !== outH) {
+        img = img.resize({ width: outW, height: outH, quality: 'best' });
+      }
+      const file = path.join(SMOKE_SHOTS, `color-${name}.png`);
+      fs.writeFileSync(file, img.toPNG());
+      console.log('SHOT_OK', name, how, `${size.width}x${size.height}`, path.basename(file));
+    }
+  } catch (err) {
+    console.log('SHOT_ERROR', String(err && err.stack ? err.stack : err));
+  } finally {
+    app.quit();
+  }
+}
+
 // --- Headless smoke (env-gated; not reachable in normal use) ----------------
 // Opens SMOKE_FILE through the real open-file path, waits for the verdict to
 // land in the DOM (which proves decode + module worker + cutoff + render in
@@ -669,6 +760,10 @@ async function runSmoke() {
         }
         if (SMOKE_SEEK) {
           await runSeekSmoke();
+          return;
+        }
+        if (SMOKE_SHOTS) {
+          await runShotsSmoke();
           return;
         }
         if (SMOKE_SAVE_DIR) {
