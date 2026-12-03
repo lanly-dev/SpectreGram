@@ -1,4 +1,4 @@
-# SpectreGram 👻
+# <img src="docs/readme-icon.png" alt="" width="40" height="40" align="top"> SpectreGram
 
 A desktop acoustic spectrum analyser built with Electron — a clean-room
 reimagining of [Spek](https://github.com/alexkay/spek) for the file-era audio
