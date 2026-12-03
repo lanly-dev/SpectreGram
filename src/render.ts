@@ -124,18 +124,22 @@ function interpolateStops(
   ];
 }
 
+// One entry per palette. `Record<PaletteName, …>` makes the compiler reject a
+// new PaletteName that has no stops, so the name list and the colors can't drift.
+const PALETTE_STOPS: Readonly<
+  Record<PaletteName, ReadonlyArray<readonly [number, number, number]>>
+> = {
+  spectrum: SPECTRUM_STOPS,
+  hellfire: HELLFIRE_STOPS,
+  ectoplasm: ECTO_STOPS,
+  pumpkin: PUMPKIN_STOPS,
+  wraith: WRAITH_STOPS,
+  ghost: GHOST_STOPS,
+};
+
+/** Stops for a palette; an unknown name (e.g. from a stale caller) falls back to spectrum. */
 function stopsFor(name: PaletteName): ReadonlyArray<readonly [number, number, number]> {
-  return name === 'ectoplasm'
-    ? ECTO_STOPS
-    : name === 'hellfire'
-      ? HELLFIRE_STOPS
-      : name === 'pumpkin'
-        ? PUMPKIN_STOPS
-        : name === 'wraith'
-          ? WRAITH_STOPS
-          : name === 'ghost'
-            ? GHOST_STOPS
-            : SPECTRUM_STOPS;
+  return PALETTE_STOPS[name] ?? SPECTRUM_STOPS;
 }
 
 /**
@@ -373,12 +377,7 @@ export function renderSpectrogram(ctx: CanvasRenderingContext2D, grid: DbGrid): 
 export function setActivePalette(name: PaletteName): void {
   let resolved = name;
   if (
-    resolved !== 'hellfire' &&
-    resolved !== 'ectoplasm' &&
-    resolved !== 'spectrum' &&
-    resolved !== 'pumpkin' &&
-    resolved !== 'wraith' &&
-    resolved !== 'ghost'
+    !Object.prototype.hasOwnProperty.call(PALETTE_STOPS, resolved)
   ) {
     console.warn(`Unknown palette "${name}", falling back to spectrum`);
     resolved = 'spectrum';
