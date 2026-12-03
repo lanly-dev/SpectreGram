@@ -73,3 +73,13 @@ R2 are therefore restated:
 
 *(The earlier "grey brightness ramp" legend and the phase-only hue wheel are
 dropped: with the tint they would describe a graph that no longer exists.)*
+
+### Amendment — neutral palettes (2026-12-03)
+
+The maintainer found that the **Ghost** palette (pure grayscale) shows no phase:
+a gray has zero saturation, so rotating its hue changes nothing. For a palette
+whose every colour is neutral (saturation below `PHASE_NEUTRAL_SAT`), the
+overlay instead maps the bin's phase to the **full hue circle** at a fixed
+saturation (`PHASE_NEUTRAL_TINT`), keeping the palette's brightness, so
+brightness still reads as level and colour reads as phase. Palettes with any
+colour keep the R1 hue rotation unchanged.

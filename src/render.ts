@@ -191,6 +191,11 @@ let viewMode: ViewMode = 'magnitude';
  * TUNABLE.
  */
 const PHASE_HUE_SPAN = 0.35;
+/** A palette is "neutral" (grayscale) when no colour reaches this saturation. TUNABLE. */
+const PHASE_NEUTRAL_SAT = 0.05;
+/** Saturation used to show phase on a neutral palette. Soft enough that the
+ *  graph still reads as a brightness picture. TUNABLE. */
+const PHASE_NEUTRAL_TINT = 0.55;
 /** Cached tint table (256 palette steps × 256 phase steps) + the palette it
  *  was built from, so a palette switch rebuilds it and nothing else does. */
 let tintTable: Uint8ClampedArray | null = null;
@@ -234,11 +239,20 @@ function hsvToRgb(h: number, s: number, v: number): [number, number, number] {
 function getTintTable(palette: Uint8ClampedArray): Uint8ClampedArray {
   if (tintTable && tintPalette === palette) return tintTable;
   const table = new Uint8ClampedArray(256 * 256 * 4);
+  // A palette with no colour at all (Ghost) has no hue to rotate, so phase
+  // would be invisible. For that case only, phase picks the hue from the full
+  // circle at a soft saturation; brightness still carries the level.
+  let neutral = true;
+  for (let pi = 0; pi < 256 && neutral; pi++) {
+    const [, s] = rgbToHsv(palette[pi * 4], palette[pi * 4 + 1], palette[pi * 4 + 2]);
+    if (s >= PHASE_NEUTRAL_SAT) neutral = false;
+  }
   for (let pi = 0; pi < 256; pi++) {
     const [hue, sat, val] = rgbToHsv(palette[pi * 4], palette[pi * 4 + 1], palette[pi * 4 + 2]);
     for (let ph = 0; ph < 256; ph++) {
-      const shift = (ph / 255 - 0.5) * PHASE_HUE_SPAN;
-      const [r, g, b] = hsvToRgb(hue + shift, sat, val);
+      const [r, g, b] = neutral
+        ? hsvToRgb(ph / 256, PHASE_NEUTRAL_TINT, val)
+        : hsvToRgb(hue + (ph / 255 - 0.5) * PHASE_HUE_SPAN, sat, val);
       const i = (pi * 256 + ph) * 4;
       table[i] = r;
       table[i + 1] = g;
