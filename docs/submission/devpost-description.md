@@ -114,7 +114,7 @@ FFT is the MIT-licensed `fft.js`, and decoding is the browser's own `decodeAudio
 - The Linux and macOS builds come from GitHub Actions and were not launched by the
   maintainer. The macOS build is Apple Silicon only. [MAINTAINER: edit if you test them.]
 - Builds are unsigned, so SmartScreen or Gatekeeper will warn on first launch.
-- Future work: a much smaller download, broader calibration, and signed builds.
+- Future work: faster folder scans by running files in parallel, a much smaller download, broader calibration, and signed builds.
 
 ## Pre-existing code and assets disclosure
 

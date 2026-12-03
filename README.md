@@ -130,6 +130,10 @@ See `AGENTS.md` for the full build log, open decisions, and acceptance status.
 - **Broader calibration.** The cutoff thresholds are heuristic estimates, tested with
   synthetic fixtures and several real lossy files. Calibration against a labelled
   genuine/lossy corpus remains future work, and ambiguous results stay inconclusive.
+- **Faster folder scans.** The scan handles one file at a time: read, decode,
+  then classify on a single worker, each step waiting for the last. Overlapping
+  those steps and running several files at once could use the idle CPU cores.
+  Memory is the real limit, since one decoded 7-minute track takes about 250 MB.
 - **Signed builds.** The installers are unsigned, so SmartScreen and Gatekeeper warn.
 ## License
 MIT — see [LICENSE](./LICENSE). Spek is GPL-3.0 and is **not** a dependency of

@@ -80,3 +80,33 @@ of the user's files.
 - No library management: no tagging, moving, renaming, deleting, playlists.
 - No CSV/HTML export, no scan of the web build (folders are desktop-only).
 - No persistence: scan results live in memory until the next folder/scan.
+
+### Future work — parallel scanning (not in scope; noted 2026-12-03)
+
+The maintainer asked to explore parallelism for scan speed. Today
+`src/scan.ts` processes files strictly in sequence: `readFile` (IPC) →
+`decodeFile` (`decodeAudioData` on the renderer's `AudioContext`) →
+`classify` on one scan worker, each awaited before the next file starts.
+
+Options, cheapest first:
+
+1. **Pipeline the stages.** Read and decode the next file while the worker
+   classifies the current one. At most two decoded files in memory.
+2. **Several decodes at once.** `decodeAudioData` calls can be in flight
+   together (the browser decodes off the main thread), so K files could
+   decode concurrently.
+3. **A worker pool for classify.** N scan workers (for example
+   `navigator.hardwareConcurrency - 1`), each taking the next decoded file.
+
+Constraints any version must keep:
+
+- **Memory, not cores, sets the limit.** A decoded 7-minute 48 kHz stereo track
+  is about 250 MB, so concurrency needs a byte budget (drop the `AudioBuffer`
+  as soon as the mono mixdown exists), not just a file count.
+- **Identical verdicts.** Same `stftParamsFor` and `cutoff.ts` as a single
+  open, so parallel and sequential scans give the same rows.
+- **Stable order and cancel.** Rows stay in listing order however files finish,
+  and Cancel stops all in-flight work.
+- **Measure first.** No large-folder timing exists yet (the recorded smoke was
+  5 files in about 7 s including app start). Time a 100- and a 1,000-file folder
+  sequentially before choosing a design.
