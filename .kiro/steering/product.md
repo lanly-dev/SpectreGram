@@ -26,7 +26,8 @@ scanning with collector ratings, and spectral message embedding.
 - Decode with Web Audio (`decodeAudioData`); show file facts: format,
   duration, sample rate, channels.
 - STFT in a Web Worker (fft.js); render the full-track spectrogram on Canvas
-  2D with haunted palettes (Spectrum, Hellfire, Ectoplasm, Pumpkin).
+  2D with haunted palettes (Spectrum, Hellfire, Ectoplasm, Pumpkin, Wraith,
+  Ghost).
 - Cutoff estimate + verdict text, always labelled an **estimate**.
 - Interactive exploration: drag to zoom into time segments (re-analyzed, not
   stretched), Ctrl/⌘+wheel zoom around pointer, plain wheel panning.

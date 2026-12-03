@@ -44,14 +44,23 @@ navigation, Space bar shortcut.
 
 **Status:** ✓ Implemented 2026-11-17, branch merged to main.
 
-### 6. [submission-readiness/](submission-readiness/)
+### 6. [phase-view/](phase-view/)
+**Phase overlay** — each bin's phase tints the palette colour inside the same
+spectrogram (hue rotation), toggled from the controls row; honoured by zoom
+and PNG export. Display-only: the verdict never reads phase.
+
+**Status:** ✓ Implemented 2026-11-18. Amended 2026-11-19 (overlay inside the
+graph, not a separate view) and 2026-12-03 (grayscale palettes show phase as
+full-wheel hue).
+
+### 7. [submission-readiness/](submission-readiness/)
 **Submission package preparation** — B1 blocker resolution verification,
 desktop-only product documentation, GitHub Release with installers,
 docs/submission drafts, and final compliance sweep. Agent-delegated work
 under work-trail rules.
 
-**Status:** Partial (tasks 1–3 complete; tasks 4+ remain per
-`tasks.md` status section).
+**Status:** Tasks 1–6 complete; task 7 (final compliance sweep) partial, with
+the remaining items listed in `tasks.md` as maintainer actions.
 
 ## Features implemented without dedicated specs
 
@@ -66,8 +75,9 @@ built by maintainer, or spec-first work with the spec in AGENTS.md only):
   legend), Advanced Export menu toggle.
 - **About card** — 2026-11-18. Styled in-app modal replacing native dialog.
 - **Halloween UI polish** — 2026-11-10, 2026-11-08. Verdict stamps (👻 GENUINE
-  / 🎃 COSTUME), four palettes (Spectrum, Hellfire, Ectoplasm, Pumpkin), haunted
-  empty state, ghost playhead, cobwebs, app icon, idle screensaver.
+  / 🎃 COSTUME), haunted empty state, ghost playhead, cobwebs, app icon, idle
+  screensaver. Palettes: Spectrum, Hellfire, Ectoplasm and Pumpkin here; Wraith
+  and Ghost were added later as amendments to the core spec (R4).
 - **Recent-file cache** — 2026-11-16. Memory-only cache (analysis + decoded
   audio tiers), SHA-256 keyed, LRU eviction.
 - **Load Sample Audio** menu — 2026-11-18 (latest commit). Development helper.
@@ -96,9 +106,11 @@ pipeline, shell, and major features each have full three-doc specs.
 - **`.kiro/hooks/`** — SessionStart hook reminding agents of spec-first,
   clean-room, and privacy rules.
 
-## Status snapshot (2026-11-18)
+## Status snapshot (2026-12-03)
 
-V1 feature-complete. Core + 5 major feature specs implemented and shipped.
-Build + Vitest green. Desktop installers configured (unsigned). Hosted web
-deployment intentionally removed. Submission package preparation in progress
-(`.kiro/specs/submission-readiness/`).
+V1 feature-complete. The core and six feature specs are implemented and
+shipped. Build + Vitest green. Release `1.0.0` is published with Windows
+(installer + portable), Linux (AppImage) and macOS (Apple Silicon DMG)
+builds, all unsigned, built by `.github/workflows/release.yml`. Hosted web
+deployment intentionally removed. Submission drafts are in `docs/submission/`;
+the final compliance sweep (task 7) is partial.

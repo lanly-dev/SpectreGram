@@ -1,5 +1,8 @@
 # SpectreGram — Comprehensive Project Review
 
+> **Snapshot from 2026-11-19, kept for the record — superseded.** Since then: release `1.0.0` was published with Windows, Linux and macOS builds; the specs count is seven (`phase-view` added); there are six palettes; the submission drafts exist. Current status lives in `AGENTS.md` and `.kiro/specs/submission-readiness/tasks.md`.
+
+
 **Review Date:** 2026-11-19  
 **Branch:** main @ `b39b745`  
 **Status:** V1 feature-complete, ready for submission preparation

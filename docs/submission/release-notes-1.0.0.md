@@ -36,7 +36,7 @@ Only do this for a file you downloaded from this repository's Releases page.
 - Cutoff estimate and verdict line, with a GENUINE / COSTUME stamp.
 - Drag across the graph to zoom into a time segment (re-analysed at full
   detail); scroll to pan; Esc to reset.
-- Palettes (Spectrum, Hellfire, Ectoplasm, Pumpkin), PNG export, playback
+- Palettes (Spectrum, Hellfire, Ectoplasm, Pumpkin, Wraith, Ghost), PNG export, playback
   with a playhead.
 
 ## Known limits

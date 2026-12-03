@@ -148,6 +148,21 @@ ROLL_SEC: 2.2         // Drumroll duration (full animation; 0.6 with reduced mot
 **Design rationale:** 2.2s crescendo feels ceremonial without dragging. 0.6s
 respects `prefers-reduced-motion`.
 
+## Phase overlay
+
+### Phase tint (`src/render.ts`)
+
+```typescript
+PHASE_HUE_SPAN: 0.35        // Hue rotation for a full turn of phase (≈ ±63°)
+PHASE_NEUTRAL_SAT: 0.05     // Below this saturation everywhere, a palette counts as grayscale
+PHASE_NEUTRAL_TINT: 0.55    // Saturation used to show phase on a grayscale palette (Ghost)
+```
+
+**Design rationale:** 0.35 of the hue circle is strong enough to read phase
+while the palette's own ramp still shows level. A gray has no hue to rotate,
+so for an all-gray palette phase picks the hue from the full circle at 0.55
+saturation instead, keeping brightness as the level. Spec:
+`.kiro/specs/phase-view/` (amendment 2026-12-03).
 ## How to change a tunable
 
 1. **Find the constant** in the file listed above (grep `// TUNABLE` works).

@@ -469,6 +469,10 @@ hue is rotated by `(phase / 255 − 0.5) × PHASE_HUE_SPAN`, and the result is
 stored — so the pixel loop is still a single table lookup, and the dB key →
 palette index mapping is precomputed per draw. A dark bin stays as dark as
 the palette makes it, so the phase ripple never brightens quiet passages.
+A palette with no colour at all (Ghost, plain grayscale) has no hue to
+rotate, so there the table maps phase to the full hue circle at saturation
+`PHASE_NEUTRAL_TINT` (0.55) instead, keeping the palette's brightness. A
+palette counts as neutral when no colour reaches `PHASE_NEUTRAL_SAT` (0.05).
 
 **Trade-off.** Because hue now carries phase, two pixels at the same level
 can differ in colour — that *is* the phase information. The legend beside

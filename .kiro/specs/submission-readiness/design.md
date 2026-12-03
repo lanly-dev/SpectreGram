@@ -20,7 +20,7 @@ renderer build. Do not claim or verify a live URL.
 **R3 (Release).** electron-builder config already exists (`npm run dist`).
 Build on the maintainer's Windows machine for the NSIS installer; verify
 by installing the artifact and running the packaged smoke (open-file →
-verdict, network off). Create the GitHub Release (`v1.0.0`) with the
+verdict, network off). Create the GitHub Release (`1.0.0`) with the
 installer(s) attached and notes covering: what it is, the desktop-only distribution path, and the
 unsigned-app first-run notes (SmartScreen / Gatekeeper). Do not add a hosted
 demo URL.

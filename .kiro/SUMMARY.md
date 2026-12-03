@@ -16,7 +16,7 @@ evidence for Kiroween 2026 judging.
 
 ### 1. Specifications ([specs/](specs/))
 
-Six complete feature specs, each following the requirements → design → tasks
+Seven complete specs, each following the requirements → design → tasks
 pattern:
 
 | Spec | Feature | Status |
@@ -26,7 +26,8 @@ pattern:
 | [folder-report/](specs/folder-report/) | Folder scanning & rating | ✓ Shipped 2026-11-16 |
 | [spectral-message/](specs/spectral-message/) | Text in spectrogram | ✓ Shipped 2026-11-17 |
 | [ruler-seek/](specs/ruler-seek/) | Seek & playback controls | ✓ Shipped 2026-11-17 |
-| [submission-readiness/](specs/submission-readiness/) | Packaging & submission | ⏳ In progress |
+| [phase-view/](specs/phase-view/) | Phase overlay in the spectrogram | ✓ Shipped 2026-11-18 |
+| [submission-readiness/](specs/submission-readiness/) | Packaging & submission | Tasks 1–6 done, task 7 partial |
 
 Additional features (time zoom, export panel, About card, Halloween polish,
 recent-file cache) were built without standalone specs — either by the
@@ -120,7 +121,7 @@ SpectreGram used different Kiro modes:
 
 ### Required /.kiro artifacts present
 
-✓ Specs directory at repo root (6 feature specs)  
+✓ Specs directory at repo root (7 specs)  
 ✓ Steering files (product context, conventions, work trail)  
 ✓ Hooks (SessionStart automation)  
 ✓ Everything committed and visible (not gitignored)  
@@ -129,7 +130,7 @@ SpectreGram used different Kiro modes:
 
 1. **Spec-first discipline:** Compare spec commit dates to implementation
    commits — specs are older. Example: `.kiro/specs/folder-report/` committed
-   2026-11-16 before `src/scan.ts` / `src/report.ts`.
+   2026-11-17 15:24, two minutes before `src/scan.ts` (15:26).
 
 2. **Design artifacts are real:** Each spec's design.md explains architecture
    (e.g., folder-report/design.md describes the two-tier rating system before
@@ -142,7 +143,7 @@ SpectreGram used different Kiro modes:
    never imported. Only the concept (spectrum analysis + cutoff heuristic) was
    reimagined.
 
-5. **Usage breadth:** Six different feature specs spanning the project lifecycle
+5. **Usage breadth:** Seven specs spanning the project lifecycle
    (core → shell → features → submission prep) shows sustained Kiro use, not
    just one-off experimentation.
 
@@ -156,13 +157,13 @@ SpectreGram used different Kiro modes:
 
 ## Summary statistics (for write-up)
 
-- **6 complete feature specs** (requirements + design + tasks)
+- **7 complete specs** (requirements + design + tasks)
 - **3 steering files** (product, conventions, work trail)
 - **1 hook** (SessionStart reminder)
-- **~140 commits** on main branch (as of 2026-11-18)
-- **Spec coverage:** Core pipeline, desktop shell, and 4 major features
+- **141 commits** on main (as of 2026-12-03)
+- **Spec coverage:** Core pipeline, desktop shell, and 5 major features
   documented spec-first
-- **Implementation span:** 2026-11-06 (first spec) → 2026-11-18 (feature-complete)
+- **Implementation span:** 2026-11-06 (first spec) → 2026-11-18 (feature-complete); release 1.0.0 published
 
 ---
 
