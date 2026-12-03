@@ -7,7 +7,7 @@
 import type { DbGrid } from './audio/stft';
 import { DEFAULT_STFT } from './audio/stft';
 
-export type PaletteName = 'hellfire' | 'ectoplasm' | 'spectrum' | 'pumpkin';
+export type PaletteName = 'hellfire' | 'ectoplasm' | 'spectrum' | 'pumpkin' | 'wraith';
 
 // Fixed rendering buffer size — never changes with window or STFT params.
 const FIXED_W = 1024;
@@ -80,6 +80,18 @@ const PUMPKIN_STOPS: ReadonlyArray<readonly [number, number, number]> = [
   [255, 246, 224], // cream white
 ];
 
+// Wraith ramp: a cold spirit glow — near-black navy through deep and royal
+// blue to cyan, then ice white at the loudest peaks.
+const WRAITH_STOPS: ReadonlyArray<readonly [number, number, number]> = [
+  [3, 6, 16], // near-black navy
+  [10, 24, 72], // deep blue
+  [20, 62, 152], // royal blue
+  [36, 122, 222], // bright blue
+  [104, 194, 250], // sky cyan
+  [196, 236, 255], // ice
+  [248, 252, 255], // white
+];
+
 function interpolateStops(
   stops: ReadonlyArray<readonly [number, number, number]>,
   t: number,
@@ -106,7 +118,9 @@ function stopsFor(name: PaletteName): ReadonlyArray<readonly [number, number, nu
       ? HELLFIRE_STOPS
       : name === 'pumpkin'
         ? PUMPKIN_STOPS
-        : SPECTRUM_STOPS;
+        : name === 'wraith'
+          ? WRAITH_STOPS
+          : SPECTRUM_STOPS;
 }
 
 /**
@@ -347,7 +361,8 @@ export function setActivePalette(name: PaletteName): void {
     resolved !== 'hellfire' &&
     resolved !== 'ectoplasm' &&
     resolved !== 'spectrum' &&
-    resolved !== 'pumpkin'
+    resolved !== 'pumpkin' &&
+    resolved !== 'wraith'
   ) {
     console.warn(`Unknown palette "${name}", falling back to spectrum`);
     resolved = 'spectrum';

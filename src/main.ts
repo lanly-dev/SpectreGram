@@ -828,6 +828,7 @@ const PALETTE_CYCLE: ReadonlyArray<{ name: PaletteName; label: string }> = [
   { name: 'hellfire', label: 'Palette: Hellfire' },
   { name: 'ectoplasm', label: 'Palette: Ectoplasm' },
   { name: 'pumpkin', label: 'Palette: Pumpkin' },
+  { name: 'wraith', label: 'Palette: Wraith' },
 ];
 
 /** Palette button: gradient thumbnail of the active palette + tooltip/label. */

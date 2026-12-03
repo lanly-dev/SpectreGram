@@ -34,7 +34,7 @@ justify. SpectreGram brings the idea back, reimagined:
 
 **Analysis**
 - Drop or open audio files (mp3, flac, wav, ogg, m4a, opus, aac, wma)
-- Full-track spectrogram rendered on Canvas 2D with haunted palettes (Spectrum, Hellfire, Ectoplasm, Pumpkin)
+- Full-track spectrogram rendered on Canvas 2D with haunted palettes (Spectrum, Hellfire, Ectoplasm, Pumpkin, Wraith)
 - Automated frequency cutoff estimate and verdict: genuine, costume (fake lossless), inconclusive, or lossy
 - File facts: format, duration, sample rate, channels
 
