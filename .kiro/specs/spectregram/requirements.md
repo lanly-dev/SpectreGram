@@ -41,6 +41,9 @@ lossy-disguise detector.
   values. It joins the palette cycle after Pumpkin, so the button swatch,
   legend, phase overlay and PNG export use it like any other palette. The
   default stays Spectrum, and no analysis or verdict changes.
+- **Amendment (2026-11-30, maintainer's ask):** add a sixth palette, **Ghost**,
+  a neutral grayscale ramp (black → white), placed after Wraith in the cycle.
+  Same rules as above.
 
 ## 5. Cutoff estimate & verdict
 - **Requirement:** Estimate the highest frequency with sustained energy and
