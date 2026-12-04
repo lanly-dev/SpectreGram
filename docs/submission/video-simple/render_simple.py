@@ -537,7 +537,7 @@ def scene_question(t):
         page = Image.new('RGBA', (300, 400), (0, 0, 0, 0))
         pd = ImageDraw.Draw(page)
         pd.rounded_rectangle([0, 0, 300, 400], 10, fill=PAPER + (255,))
-        label(pd, 150, 52, 'SPEC', 44, INK)
+        label(pd, 150, 52, 'SPEK', 44, INK)
         for i in range(4):
             ly = 120 + i * 52
             pd.line([34, ly, 240 - (i % 2) * 60, ly],
