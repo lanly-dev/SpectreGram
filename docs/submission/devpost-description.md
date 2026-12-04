@@ -163,3 +163,49 @@ https://devpost.com/software/spectregram
 ## Thank you
 
 Thank you to the Kiro team for the free Kiro credits that made this Kiroween 2026 project possible.
+
+---
+
+## Category
+
+Resurrection
+
+## Code repository URL
+
+https://github.com/lanly-dev/SpectreGram
+
+## Working app / try-it URL
+
+https://github.com/lanly-dev/SpectreGram/releases/tag/1.0.0
+
+## Testing instructions
+
+```
+No login or network needed. Download from the 1.0.0 release: the Windows portable exe (no install) or installer, the Linux AppImage, or the macOS DMG (Apple Silicon). Builds are unsigned: on Windows click "More info" then "Run anyway"; on macOS right-click the app and choose Open.
+
+1. Drag an audio file (mp3, flac, wav, ogg, m4a) onto the window. The spectrogram and verdict appear in a second or two.
+2. To see a "costume" verdict, copy any 128 kbps MP3 and rename the copy to .flac, then drop it in.
+3. Folder report: File > Open Folder, click Scan, then Reveal.
+4. Spectral message: click Haunt, roll the dice, then Generate & save.
+Help > How to Use explains the rest. Verdicts are estimates, not proof.
+```
+
+## How did you use Kiro?
+
+```
+I built SpectreGram in Kiro IDE, spec-first. Every major feature has requirements.md, design.md and tasks.md in .kiro/specs/: the core analyzer, the Electron shell, folder report, spectral message, ruler seek, phase view and submission readiness. Specs were written before the code. Git timestamps show this, and for two features the spec landed in the same commit as the first code.
+
+Steering docs in .kiro/steering/ lock the stack (vanilla TypeScript, Vite, Canvas 2D, fft.js, a Web Worker), state the clean-room rule (Spek is GPL-3.0, this project is MIT) and ban local paths in tracked files. A SessionStart hook reminds every agent session of those rules.
+
+I used Kiro workflows with design, code and review loops. A review caught a real edge-case bug in the cutoff detector, and a Vitest regression test now guards it. Compared with vibe coding, the specs turned "the verdict must say estimate" and "a hidden message must not change the verdict" into tests and built-in guards instead of intentions. Some features (zoom, the export panel, the styling) were built without a spec, and the repo's write-up lists them.
+```
+
+## Pre-existing code or assets
+
+```
+None. This is a new project; the first commit was on 2026-11-06. It uses open-source libraries: fft.js (MIT), Electron, Vite, TypeScript and Vitest. The app icon and the screensaver video are AI-generated artwork made for this project. The drumroll sound is synthesized in code, and no third-party audio ships.
+```
+
+## Bonus prizes
+
+- **Blog post:** https://builder.aws.com/content/3MrTyxwMvW6GR35Bn8vJvZHzfAI/spectregram-a-haunted-lossless-audio-spectrogram-checker-for-kiroween-2026
