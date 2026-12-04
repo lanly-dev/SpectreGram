@@ -1,0 +1,447 @@
+{
+ "geneva": "1.1",
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": "131.446s",
+  "background": "#000000"
+ },
+ "assets": {
+  "fake": {
+   "src": "assets/t_fake.mp4"
+  },
+  "genuine": {
+   "src": "assets/seg_genuine.mp4"
+  },
+  "zoom": {
+   "src": "assets/t_zoom.mp4"
+  },
+  "phase": {
+   "src": "assets/seg_phase.mp4"
+  },
+  "folder": {
+   "src": "assets/t_folder.mp4"
+  },
+  "haunt": {
+   "src": "assets/seg_haunt.mp4"
+  },
+  "title": {
+   "src": "title.html"
+  },
+  "closing": {
+   "src": "closing.html"
+  },
+  "words": {
+   "src": "assets/words_sharp.json"
+  },
+  "s1": {
+   "src": "assets/s1.mp3"
+  },
+  "s2": {
+   "src": "assets/s2.mp3"
+  },
+  "s3": {
+   "src": "assets/s3.mp3"
+  },
+  "s4": {
+   "src": "assets/s4.mp3"
+  },
+  "d2": {
+   "src": "assets/d2.mp3"
+  },
+  "d3": {
+   "src": "assets/d3.mp3"
+  },
+  "d4": {
+   "src": "assets/d4.mp3"
+  },
+  "f5a": {
+   "src": "assets/f5a.mp3"
+  },
+  "f6": {
+   "src": "assets/f6.mp3"
+  },
+  "f8a": {
+   "src": "assets/f8a.mp3"
+  },
+  "f8b": {
+   "src": "assets/f8b.mp3"
+  },
+  "f9": {
+   "src": "assets/f9.mp3"
+  },
+  "music": {
+   "src": "assets/music.wav"
+  },
+  "whoosh": {
+   "src": "assets/whoosh.wav"
+  },
+  "kiro": {
+   "src": "assets/kiro.mp4"
+  },
+  "simple": {
+   "src": "assets/story_simple.mp4"
+  },
+  "palette": {
+   "src": "assets/seg_palette.mp4"
+  }
+ },
+ "layers": [
+  {
+   "id": "footage",
+   "clips": [
+    {
+     "start": "0s",
+     "duration": "64.9s",
+     "source": {
+      "kind": "video",
+      "asset": "simple",
+      "in": "0s",
+      "out": "64.9s",
+      "audio": false
+     }
+    },
+    {
+     "start": "68.206s",
+     "duration": "8.864s",
+     "source": {
+      "kind": "video",
+      "asset": "fake",
+      "audio": false,
+      "in": "1.000s",
+      "out": "9.864s"
+     }
+    },
+    {
+     "start": "77.070s",
+     "duration": "7.568s",
+     "source": {
+      "kind": "video",
+      "asset": "genuine",
+      "audio": false,
+      "in": "3.000s",
+      "out": "10.568s"
+     }
+    },
+    {
+     "start": "84.638s",
+     "duration": "8.000s",
+     "source": {
+      "kind": "video",
+      "asset": "zoom",
+      "audio": false,
+      "in": "2.000s",
+      "out": "10.000s"
+     }
+    },
+    {
+     "start": "92.638s",
+     "duration": "8.792s",
+     "source": {
+      "kind": "video",
+      "asset": "palette",
+      "in": "0s",
+      "out": "8.792s",
+      "audio": false
+     }
+    },
+    {
+     "start": "101.430s",
+     "duration": "7.880s",
+     "source": {
+      "kind": "video",
+      "asset": "folder",
+      "audio": false,
+      "in": "28.200s",
+      "out": "36.080s"
+     }
+    },
+    {
+     "start": "109.310s",
+     "duration": "10.236s",
+     "source": {
+      "kind": "video",
+      "asset": "haunt",
+      "audio": false,
+      "in": "0s",
+      "out": "10.236s"
+     }
+    },
+    {
+     "start": "119.546s",
+     "duration": "5.300s",
+     "source": {
+      "kind": "video",
+      "asset": "kiro",
+      "audio": false,
+      "in": "0.000s",
+      "out": "5.300s"
+     }
+    }
+   ]
+  },
+  {
+   "id": "callout",
+   "clips": [
+    {
+     "source": {
+      "kind": "html",
+      "html": "<style>\n  @keyframes chip-life {\n    0% { opacity: 0; scale: 0.8 }\n    10% { opacity: 1; scale: 1 }\n    86% { opacity: 1 }\n    100% { opacity: 0 }\n  }\n  .chip {\n    position: absolute; left: 6.5%; top: 205px;\n    background: #0a0f14f2; border-left: 6px solid #ff9632;\n    padding: 16px 24px;\n    animation: chip-life 4s ease-out;\n  }\n  .t { font: 800 38px \"DejaVu Sans\", sans-serif; color: #ffffff }\n  .s { font: 500 27px \"DejaVu Sans\", sans-serif; color: #aebfcc; margin-top: 4px }\n</style>\n<div><div class=\"chip\"><div class=\"t\">Cutoff \u2248 15.4 kHz</div><div class=\"s\">nothing above it \u2014 that's the tell</div></div></div>",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "75.006s",
+     "duration": "3.600s"
+    }
+   ]
+  },
+  {
+   "id": "lower-thirds",
+   "clips": [
+    {
+     "source": {
+      "kind": "html",
+      "html": "<style>\n  @keyframes lt-life {\n    0% { opacity: 0; translate: -70px 0 }\n    9% { opacity: 1; translate: 0 0 }\n    89% { opacity: 1; translate: 0 0 }\n    100% { opacity: 0; translate: -70px 0 }\n  }\n  .lt {\n    position: absolute; left: 4%; top: 820px;\n    background: #0a0f14f2; border-left: 6px solid #ff9632;\n    padding: 18px 28px;\n    animation: lt-life 6s linear;\n  }\n  .t { font: 700 40px \"DejaVu Sans\", sans-serif; color: #ffffff }\n  .s { font: 500 29px \"DejaVu Sans\", sans-serif; color: #aebfcc; margin-top: 5px }\n</style>\n<div><div class=\"lt\"><div class=\"t\">midnight-drive.flac</div><div class=\"s\">claims to be lossless \u2014 about to be caught</div></div></div>",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "68.906s",
+     "duration": "6s"
+    },
+    {
+     "source": {
+      "kind": "html",
+      "html": "<style>\n  @keyframes lt-life {\n    0% { opacity: 0; translate: -70px 0 }\n    9% { opacity: 1; translate: 0 0 }\n    89% { opacity: 1; translate: 0 0 }\n    100% { opacity: 0; translate: -70px 0 }\n  }\n  .lt {\n    position: absolute; left: 4%; top: 820px;\n    background: #0a0f14f2; border-left: 6px solid #ff9632;\n    padding: 18px 28px;\n    animation: lt-life 5.5s linear;\n  }\n  .t { font: 700 40px \"DejaVu Sans\", sans-serif; color: #ffffff }\n  .s { font: 500 29px \"DejaVu Sans\", sans-serif; color: #aebfcc; margin-top: 5px }\n</style>\n<div><div class=\"lt\"><div class=\"t\">morning-light.flac</div><div class=\"s\">the real thing \u2014 highs all the way up</div></div></div>",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "77.770s",
+     "duration": "5.5s"
+    },
+    {
+     "source": {
+      "kind": "html",
+      "html": "<style>\n  @keyframes lt-life {\n    0% { opacity: 0; translate: -70px 0 }\n    9% { opacity: 1; translate: 0 0 }\n    89% { opacity: 1; translate: 0 0 }\n    100% { opacity: 0; translate: -70px 0 }\n  }\n  .lt {\n    position: absolute; left: 4%; top: 820px;\n    background: #0a0f14f2; border-left: 6px solid #ff9632;\n    padding: 18px 28px;\n    animation: lt-life 6s linear;\n  }\n  .t { font: 700 40px \"DejaVu Sans\", sans-serif; color: #ffffff }\n  .s { font: 500 29px \"DejaVu Sans\", sans-serif; color: #aebfcc; margin-top: 5px }\n</style>\n<div><div class=\"lt\"><div class=\"t\">zoom</div><div class=\"s\">re-analyses the audio \u2014 never stretches the picture</div></div></div>",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "85.338s",
+     "duration": "6s"
+    },
+    {
+     "source": {
+      "kind": "html",
+      "html": "<style>\n  @keyframes lt-life {\n    0% { opacity: 0; translate: -70px 0 }\n    9% { opacity: 1; translate: 0 0 }\n    89% { opacity: 1; translate: 0 0 }\n    100% { opacity: 0; translate: -70px 0 }\n  }\n  .lt {\n    position: absolute; left: 4%; top: 820px;\n    background: #0a0f14f2; border-left: 6px solid #ff9632;\n    padding: 18px 28px;\n    animation: lt-life 5.5s linear;\n  }\n  .t { font: 700 40px \"DejaVu Sans\", sans-serif; color: #ffffff }\n  .s { font: 500 29px \"DejaVu Sans\", sans-serif; color: #aebfcc; margin-top: 5px }\n</style>\n<div><div class=\"lt\"><div class=\"t\">phase overlay</div><div class=\"s\">the sound's hidden layer</div></div></div>",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "93.538s",
+     "duration": "5.5s"
+    },
+    {
+     "source": {
+      "kind": "html",
+      "html": "<style>\n  @keyframes lt-life {\n    0% { opacity: 0; translate: -70px 0 }\n    9% { opacity: 1; translate: 0 0 }\n    89% { opacity: 1; translate: 0 0 }\n    100% { opacity: 0; translate: -70px 0 }\n  }\n  .lt {\n    position: absolute; left: 4%; top: 820px;\n    background: #0a0f14f2; border-left: 6px solid #ff9632;\n    padding: 18px 28px;\n    animation: lt-life 6s linear;\n  }\n  .t { font: 700 40px \"DejaVu Sans\", sans-serif; color: #ffffff }\n  .s { font: 500 29px \"DejaVu Sans\", sans-serif; color: #aebfcc; margin-top: 5px }\n</style>\n<div><div class=\"lt\"><div class=\"t\">the collection</div><div class=\"s\">six files, judged \u2014 here's the rating</div></div></div>",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "102.130s",
+     "duration": "6s"
+    },
+    {
+     "source": {
+      "kind": "html",
+      "html": "<style>\n  @keyframes lt-life {\n    0% { opacity: 0; translate: -70px 0 }\n    9% { opacity: 1; translate: 0 0 }\n    89% { opacity: 1; translate: 0 0 }\n    100% { opacity: 0; translate: -70px 0 }\n  }\n  .lt {\n    position: absolute; left: 4%; top: 820px;\n    background: #0a0f14f2; border-left: 6px solid #ff9632;\n    padding: 18px 28px;\n    animation: lt-life 6s linear;\n  }\n  .t { font: 700 40px \"DejaVu Sans\", sans-serif; color: #ffffff }\n  .s { font: 500 29px \"DejaVu Sans\", sans-serif; color: #aebfcc; margin-top: 5px }\n</style>\n<div><div class=\"lt\"><div class=\"t\">Haunt</div><div class=\"s\">hide a message in the highs</div></div></div>",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "110.010s",
+     "duration": "6s"
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "clips": [
+    {
+     "source": {
+      "kind": "html",
+      "asset": "title",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "64.906s",
+     "duration": "3.200s",
+     "transition": {
+      "kind": "crossfade",
+      "duration": "0.4s"
+     }
+    }
+   ]
+  },
+  {
+   "id": "closing",
+   "clips": [
+    {
+     "source": {
+      "kind": "html",
+      "asset": "closing",
+      "width": 1920,
+      "height": 1080
+     },
+     "start": "125.146s",
+     "duration": "6.300s"
+    }
+   ]
+  },
+  {
+   "id": "captions",
+   "clips": [
+    {
+     "source": {
+      "kind": "captions",
+      "asset": "words",
+      "position": "bottom",
+      "margin": "5.5%",
+      "max_chars": 40,
+      "max_lines": 2,
+      "style": {
+       "size": 42,
+       "weight": 700,
+       "color": "#ffffff",
+       "outline": {
+        "color": "#000000",
+        "width": 3
+       },
+       "shadow": {
+        "color": "#00000088",
+        "x": 0,
+        "y": 2,
+        "blur": 6
+       },
+       "highlight": {
+        "color": "#ff9632"
+       }
+      }
+     },
+     "start": "0s",
+     "duration": "131.446s"
+    }
+   ]
+  }
+ ],
+ "audio": [
+  {
+   "id": "voice",
+   "clips": [
+    {
+     "asset": "s1",
+     "start": "0.500s"
+    },
+    {
+     "asset": "s2",
+     "start": "21.508s"
+    },
+    {
+     "asset": "s3",
+     "start": "44.268s"
+    },
+    {
+     "asset": "s4",
+     "start": "56.828s"
+    },
+    {
+     "asset": "d2",
+     "start": "68.806s"
+    },
+    {
+     "asset": "d3",
+     "start": "77.670s"
+    },
+    {
+     "asset": "f5a",
+     "start": "85.238s"
+    },
+    {
+     "asset": "f6",
+     "start": "93.238s"
+    },
+    {
+     "asset": "d4",
+     "start": "102.030s"
+    },
+    {
+     "asset": "f8a",
+     "start": "109.910s"
+    },
+    {
+     "asset": "f9",
+     "start": "125.546s"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "clips": [
+    {
+     "asset": "music",
+     "gain_db": -9
+    },
+    {
+     "asset": "music",
+     "gain_db": -9
+    },
+    {
+     "asset": "music",
+     "gain_db": -9
+    }
+   ]
+  },
+  {
+   "id": "sfx",
+   "clips": [
+    {
+     "asset": "whoosh",
+     "start": "64.606s",
+     "gain_db": -5
+    },
+    {
+     "asset": "whoosh",
+     "start": "67.906s",
+     "gain_db": -5
+    },
+    {
+     "asset": "whoosh",
+     "start": "76.770s",
+     "gain_db": -5
+    },
+    {
+     "asset": "whoosh",
+     "start": "84.338s",
+     "gain_db": -5
+    },
+    {
+     "asset": "whoosh",
+     "start": "92.338s",
+     "gain_db": -5
+    },
+    {
+     "asset": "whoosh",
+     "start": "101.130s",
+     "gain_db": -5
+    },
+    {
+     "asset": "whoosh",
+     "start": "109.010s",
+     "gain_db": -5
+    },
+    {
+     "asset": "whoosh",
+     "start": "124.846s",
+     "gain_db": -5
+    }
+   ]
+  }
+ ]
+}

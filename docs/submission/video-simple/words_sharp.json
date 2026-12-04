@@ -1,0 +1,1578 @@
+{
+ "segments": [
+  {
+   "words": [
+    {
+     "word": "In",
+     "start": 0.5,
+     "end": 0.816
+    },
+    {
+     "word": "the",
+     "start": 0.816,
+     "end": 1.133
+    },
+    {
+     "word": "2000s,",
+     "start": 1.133,
+     "end": 1.449
+    },
+    {
+     "word": "everybody",
+     "start": 1.449,
+     "end": 1.765
+    },
+    {
+     "word": "I",
+     "start": 1.765,
+     "end": 2.081
+    },
+    {
+     "word": "knew",
+     "start": 2.081,
+     "end": 2.398
+    },
+    {
+     "word": "had",
+     "start": 2.398,
+     "end": 2.714
+    },
+    {
+     "word": "a",
+     "start": 2.714,
+     "end": 3.03
+    },
+    {
+     "word": "music",
+     "start": 3.03,
+     "end": 3.346
+    },
+    {
+     "word": "collection",
+     "start": 3.346,
+     "end": 3.663
+    },
+    {
+     "word": "they",
+     "start": 3.663,
+     "end": 3.979
+    },
+    {
+     "word": "built",
+     "start": 3.979,
+     "end": 4.295
+    },
+    {
+     "word": "by",
+     "start": 4.295,
+     "end": 4.611
+    },
+    {
+     "word": "hand.",
+     "start": 4.611,
+     "end": 4.928
+    },
+    {
+     "word": "We",
+     "start": 4.928,
+     "end": 5.244
+    },
+    {
+     "word": "ripped",
+     "start": 5.244,
+     "end": 5.56
+    },
+    {
+     "word": "our",
+     "start": 5.56,
+     "end": 5.876
+    },
+    {
+     "word": "own",
+     "start": 5.876,
+     "end": 6.193
+    },
+    {
+     "word": "CDs,",
+     "start": 6.193,
+     "end": 6.509
+    },
+    {
+     "word": "traded",
+     "start": 6.509,
+     "end": 6.825
+    },
+    {
+     "word": "albums,",
+     "start": 6.825,
+     "end": 7.141
+    },
+    {
+     "word": "and",
+     "start": 7.141,
+     "end": 7.458
+    },
+    {
+     "word": "burned",
+     "start": 7.458,
+     "end": 7.774
+    },
+    {
+     "word": "mixes.",
+     "start": 7.774,
+     "end": 8.09
+    },
+    {
+     "word": "A",
+     "start": 8.09,
+     "end": 8.406
+    },
+    {
+     "word": "big",
+     "start": 8.406,
+     "end": 8.723
+    },
+    {
+     "word": "part",
+     "start": 8.723,
+     "end": 9.039
+    },
+    {
+     "word": "of",
+     "start": 9.039,
+     "end": 9.355
+    },
+    {
+     "word": "the",
+     "start": 9.355,
+     "end": 9.671
+    },
+    {
+     "word": "fun",
+     "start": 9.671,
+     "end": 9.988
+    },
+    {
+     "word": "was",
+     "start": 9.988,
+     "end": 10.304
+    },
+    {
+     "word": "bragging:",
+     "start": 10.304,
+     "end": 10.62
+    },
+    {
+     "word": "how",
+     "start": 10.62,
+     "end": 10.937
+    },
+    {
+     "word": "many",
+     "start": 10.937,
+     "end": 11.253
+    },
+    {
+     "word": "albums",
+     "start": 11.253,
+     "end": 11.569
+    },
+    {
+     "word": "you",
+     "start": 11.569,
+     "end": 11.885
+    },
+    {
+     "word": "had,",
+     "start": 11.885,
+     "end": 12.202
+    },
+    {
+     "word": "how",
+     "start": 12.202,
+     "end": 12.518
+    },
+    {
+     "word": "well",
+     "start": 12.518,
+     "end": 12.834
+    },
+    {
+     "word": "organized",
+     "start": 12.834,
+     "end": 13.15
+    },
+    {
+     "word": "the",
+     "start": 13.15,
+     "end": 13.467
+    },
+    {
+     "word": "folders",
+     "start": 13.467,
+     "end": 13.783
+    },
+    {
+     "word": "were,",
+     "start": 13.783,
+     "end": 14.099
+    },
+    {
+     "word": "and",
+     "start": 14.099,
+     "end": 14.415
+    },
+    {
+     "word": "above",
+     "start": 14.415,
+     "end": 14.732
+    },
+    {
+     "word": "all,",
+     "start": 14.732,
+     "end": 15.048
+    },
+    {
+     "word": "how",
+     "start": 15.048,
+     "end": 15.364
+    },
+    {
+     "word": "good",
+     "start": 15.364,
+     "end": 15.68
+    },
+    {
+     "word": "the",
+     "start": 15.68,
+     "end": 15.997
+    },
+    {
+     "word": "quality",
+     "start": 15.997,
+     "end": 16.313
+    },
+    {
+     "word": "was.",
+     "start": 16.313,
+     "end": 16.629
+    },
+    {
+     "word": "A",
+     "start": 16.629,
+     "end": 16.945
+    },
+    {
+     "word": "lossless",
+     "start": 16.945,
+     "end": 17.262
+    },
+    {
+     "word": "label",
+     "start": 17.262,
+     "end": 17.578
+    },
+    {
+     "word": "on",
+     "start": 17.578,
+     "end": 17.894
+    },
+    {
+     "word": "a",
+     "start": 17.894,
+     "end": 18.21
+    },
+    {
+     "word": "folder",
+     "start": 18.21,
+     "end": 18.527
+    },
+    {
+     "word": "was",
+     "start": 18.527,
+     "end": 18.843
+    },
+    {
+     "word": "a",
+     "start": 18.843,
+     "end": 19.159
+    },
+    {
+     "word": "badge",
+     "start": 19.159,
+     "end": 19.475
+    },
+    {
+     "word": "of",
+     "start": 19.475,
+     "end": 19.792
+    },
+    {
+     "word": "honor.",
+     "start": 19.792,
+     "end": 20.108
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "Then",
+     "start": 21.508,
+     "end": 21.858
+    },
+    {
+     "word": "came",
+     "start": 21.858,
+     "end": 22.208
+    },
+    {
+     "word": "the",
+     "start": 22.208,
+     "end": 22.558
+    },
+    {
+     "word": "doubt.",
+     "start": 22.558,
+     "end": 22.909
+    },
+    {
+     "word": "That",
+     "start": 22.909,
+     "end": 23.259
+    },
+    {
+     "word": "FLAC",
+     "start": 23.259,
+     "end": 23.609
+    },
+    {
+     "word": "you",
+     "start": 23.609,
+     "end": 23.959
+    },
+    {
+     "word": "downloaded",
+     "start": 23.959,
+     "end": 24.309
+    },
+    {
+     "word": "might",
+     "start": 24.309,
+     "end": 24.659
+    },
+    {
+     "word": "really",
+     "start": 24.659,
+     "end": 25.01
+    },
+    {
+     "word": "be",
+     "start": 25.01,
+     "end": 25.36
+    },
+    {
+     "word": "a",
+     "start": 25.36,
+     "end": 25.71
+    },
+    {
+     "word": "low-bitrate",
+     "start": 25.71,
+     "end": 26.06
+    },
+    {
+     "word": "MP3",
+     "start": 26.06,
+     "end": 26.41
+    },
+    {
+     "word": "someone",
+     "start": 26.41,
+     "end": 26.76
+    },
+    {
+     "word": "had",
+     "start": 26.76,
+     "end": 27.111
+    },
+    {
+     "word": "re-saved",
+     "start": 27.111,
+     "end": 27.461
+    },
+    {
+     "word": "a",
+     "start": 27.461,
+     "end": 27.811
+    },
+    {
+     "word": "lossy",
+     "start": 27.811,
+     "end": 28.161
+    },
+    {
+     "word": "file",
+     "start": 28.161,
+     "end": 28.511
+    },
+    {
+     "word": "wearing",
+     "start": 28.511,
+     "end": 28.861
+    },
+    {
+     "word": "a",
+     "start": 28.861,
+     "end": 29.212
+    },
+    {
+     "word": "lossless",
+     "start": 29.212,
+     "end": 29.562
+    },
+    {
+     "word": "costume.",
+     "start": 29.562,
+     "end": 29.912
+    },
+    {
+     "word": "So",
+     "start": 29.912,
+     "end": 30.262
+    },
+    {
+     "word": "people",
+     "start": 30.262,
+     "end": 30.612
+    },
+    {
+     "word": "checked,",
+     "start": 30.612,
+     "end": 30.962
+    },
+    {
+     "word": "and",
+     "start": 30.962,
+     "end": 31.313
+    },
+    {
+     "word": "the",
+     "start": 31.313,
+     "end": 31.663
+    },
+    {
+     "word": "tool",
+     "start": 31.663,
+     "end": 32.013
+    },
+    {
+     "word": "I",
+     "start": 32.013,
+     "end": 32.363
+    },
+    {
+     "word": "knew",
+     "start": 32.363,
+     "end": 32.713
+    },
+    {
+     "word": "was",
+     "start": 32.713,
+     "end": 33.063
+    },
+    {
+     "word": "Spek.",
+     "start": 33.063,
+     "end": 33.414
+    },
+    {
+     "word": "You",
+     "start": 33.414,
+     "end": 33.764
+    },
+    {
+     "word": "opened",
+     "start": 33.764,
+     "end": 34.114
+    },
+    {
+     "word": "a",
+     "start": 34.114,
+     "end": 34.464
+    },
+    {
+     "word": "file,",
+     "start": 34.464,
+     "end": 34.814
+    },
+    {
+     "word": "looked",
+     "start": 34.814,
+     "end": 35.164
+    },
+    {
+     "word": "at",
+     "start": 35.164,
+     "end": 35.515
+    },
+    {
+     "word": "its",
+     "start": 35.515,
+     "end": 35.865
+    },
+    {
+     "word": "spectrogram,",
+     "start": 35.865,
+     "end": 36.215
+    },
+    {
+     "word": "and",
+     "start": 36.215,
+     "end": 36.565
+    },
+    {
+     "word": "watched",
+     "start": 36.565,
+     "end": 36.915
+    },
+    {
+     "word": "for",
+     "start": 36.915,
+     "end": 37.265
+    },
+    {
+     "word": "a",
+     "start": 37.265,
+     "end": 37.616
+    },
+    {
+     "word": "hard",
+     "start": 37.616,
+     "end": 37.966
+    },
+    {
+     "word": "cutoff",
+     "start": 37.966,
+     "end": 38.316
+    },
+    {
+     "word": "where",
+     "start": 38.316,
+     "end": 38.666
+    },
+    {
+     "word": "the",
+     "start": 38.666,
+     "end": 39.016
+    },
+    {
+     "word": "sound",
+     "start": 39.016,
+     "end": 39.366
+    },
+    {
+     "word": "just",
+     "start": 39.366,
+     "end": 39.717
+    },
+    {
+     "word": "stops.",
+     "start": 39.717,
+     "end": 40.067
+    },
+    {
+     "word": "I",
+     "start": 40.067,
+     "end": 40.417
+    },
+    {
+     "word": "used",
+     "start": 40.417,
+     "end": 40.767
+    },
+    {
+     "word": "it",
+     "start": 40.767,
+     "end": 41.117
+    },
+    {
+     "word": "by",
+     "start": 41.117,
+     "end": 41.467
+    },
+    {
+     "word": "hand,",
+     "start": 41.467,
+     "end": 41.818
+    },
+    {
+     "word": "file",
+     "start": 41.818,
+     "end": 42.168
+    },
+    {
+     "word": "after",
+     "start": 42.168,
+     "end": 42.518
+    },
+    {
+     "word": "file.",
+     "start": 42.518,
+     "end": 42.868
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "Then",
+     "start": 44.268,
+     "end": 44.587
+    },
+    {
+     "word": "streaming",
+     "start": 44.587,
+     "end": 44.906
+    },
+    {
+     "word": "took",
+     "start": 44.906,
+     "end": 45.225
+    },
+    {
+     "word": "over.",
+     "start": 45.225,
+     "end": 45.543
+    },
+    {
+     "word": "Nobody",
+     "start": 45.543,
+     "end": 45.862
+    },
+    {
+     "word": "cares",
+     "start": 45.862,
+     "end": 46.181
+    },
+    {
+     "word": "about",
+     "start": 46.181,
+     "end": 46.5
+    },
+    {
+     "word": "their",
+     "start": 46.5,
+     "end": 46.819
+    },
+    {
+     "word": "collection",
+     "start": 46.819,
+     "end": 47.138
+    },
+    {
+     "word": "anymore,",
+     "start": 47.138,
+     "end": 47.457
+    },
+    {
+     "word": "and",
+     "start": 47.457,
+     "end": 47.775
+    },
+    {
+     "word": "I",
+     "start": 47.775,
+     "end": 48.094
+    },
+    {
+     "word": "lost",
+     "start": 48.094,
+     "end": 48.413
+    },
+    {
+     "word": "my",
+     "start": 48.413,
+     "end": 48.732
+    },
+    {
+     "word": "momentum",
+     "start": 48.732,
+     "end": 49.051
+    },
+    {
+     "word": "on",
+     "start": 49.051,
+     "end": 49.37
+    },
+    {
+     "word": "that",
+     "start": 49.37,
+     "end": 49.689
+    },
+    {
+     "word": "long,",
+     "start": 49.689,
+     "end": 50.007
+    },
+    {
+     "word": "boring",
+     "start": 50.007,
+     "end": 50.326
+    },
+    {
+     "word": "job",
+     "start": 50.326,
+     "end": 50.645
+    },
+    {
+     "word": "of",
+     "start": 50.645,
+     "end": 50.964
+    },
+    {
+     "word": "checking",
+     "start": 50.964,
+     "end": 51.283
+    },
+    {
+     "word": "everything.",
+     "start": 51.283,
+     "end": 51.602
+    },
+    {
+     "word": "I",
+     "start": 51.602,
+     "end": 51.921
+    },
+    {
+     "word": "kept",
+     "start": 51.921,
+     "end": 52.239
+    },
+    {
+     "word": "putting",
+     "start": 52.239,
+     "end": 52.558
+    },
+    {
+     "word": "it",
+     "start": 52.558,
+     "end": 52.877
+    },
+    {
+     "word": "off.",
+     "start": 52.877,
+     "end": 53.196
+    },
+    {
+     "word": "I",
+     "start": 53.196,
+     "end": 53.515
+    },
+    {
+     "word": "still",
+     "start": 53.515,
+     "end": 53.834
+    },
+    {
+     "word": "have",
+     "start": 53.834,
+     "end": 54.153
+    },
+    {
+     "word": "plenty",
+     "start": 54.153,
+     "end": 54.471
+    },
+    {
+     "word": "left",
+     "start": 54.471,
+     "end": 54.79
+    },
+    {
+     "word": "to",
+     "start": 54.79,
+     "end": 55.109
+    },
+    {
+     "word": "check.",
+     "start": 55.109,
+     "end": 55.428
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "So",
+     "start": 56.828,
+     "end": 57.125
+    },
+    {
+     "word": "I",
+     "start": 57.125,
+     "end": 57.422
+    },
+    {
+     "word": "wanted",
+     "start": 57.422,
+     "end": 57.72
+    },
+    {
+     "word": "to",
+     "start": 57.72,
+     "end": 58.017
+    },
+    {
+     "word": "resurrect",
+     "start": 58.017,
+     "end": 58.314
+    },
+    {
+     "word": "it:",
+     "start": 58.314,
+     "end": 58.611
+    },
+    {
+     "word": "could",
+     "start": 58.611,
+     "end": 58.909
+    },
+    {
+     "word": "a",
+     "start": 58.909,
+     "end": 59.206
+    },
+    {
+     "word": "Kiro",
+     "start": 59.206,
+     "end": 59.503
+    },
+    {
+     "word": "agent",
+     "start": 59.503,
+     "end": 59.8
+    },
+    {
+     "word": "help",
+     "start": 59.8,
+     "end": 60.098
+    },
+    {
+     "word": "me",
+     "start": 60.098,
+     "end": 60.395
+    },
+    {
+     "word": "build",
+     "start": 60.395,
+     "end": 60.692
+    },
+    {
+     "word": "something",
+     "start": 60.692,
+     "end": 60.989
+    },
+    {
+     "word": "like",
+     "start": 60.989,
+     "end": 61.286
+    },
+    {
+     "word": "Spek",
+     "start": 61.286,
+     "end": 61.584
+    },
+    {
+     "word": "and",
+     "start": 61.584,
+     "end": 61.881
+    },
+    {
+     "word": "also",
+     "start": 61.881,
+     "end": 62.178
+    },
+    {
+     "word": "automate",
+     "start": 62.178,
+     "end": 62.475
+    },
+    {
+     "word": "the",
+     "start": 62.475,
+     "end": 62.773
+    },
+    {
+     "word": "boring",
+     "start": 62.773,
+     "end": 63.07
+    },
+    {
+     "word": "part,",
+     "start": 63.07,
+     "end": 63.367
+    },
+    {
+     "word": "and",
+     "start": 63.367,
+     "end": 63.664
+    },
+    {
+     "word": "add",
+     "start": 63.664,
+     "end": 63.962
+    },
+    {
+     "word": "some",
+     "start": 63.962,
+     "end": 64.259
+    },
+    {
+     "word": "fun?",
+     "start": 64.259,
+     "end": 64.556
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "This",
+     "start": 68.806,
+     "end": 69.179
+    },
+    {
+     "word": "one's",
+     "start": 69.179,
+     "end": 69.552
+    },
+    {
+     "word": "called",
+     "start": 69.552,
+     "end": 69.926
+    },
+    {
+     "word": "midnight-drive.flac.",
+     "start": 69.926,
+     "end": 70.299
+    },
+    {
+     "word": "The",
+     "start": 70.299,
+     "end": 70.672
+    },
+    {
+     "word": "picture",
+     "start": 70.672,
+     "end": 71.045
+    },
+    {
+     "word": "just",
+     "start": 71.045,
+     "end": 71.418
+    },
+    {
+     "word": "stops,",
+     "start": 71.418,
+     "end": 71.792
+    },
+    {
+     "word": "at",
+     "start": 71.792,
+     "end": 72.165
+    },
+    {
+     "word": "fifteen",
+     "start": 72.165,
+     "end": 72.538
+    },
+    {
+     "word": "kilohertz.",
+     "start": 72.538,
+     "end": 72.911
+    },
+    {
+     "word": "That's",
+     "start": 72.911,
+     "end": 73.284
+    },
+    {
+     "word": "not",
+     "start": 73.284,
+     "end": 73.658
+    },
+    {
+     "word": "lossless",
+     "start": 73.658,
+     "end": 74.031
+    },
+    {
+     "word": "that's",
+     "start": 74.031,
+     "end": 74.404
+    },
+    {
+     "word": "an",
+     "start": 74.404,
+     "end": 74.777
+    },
+    {
+     "word": "MP3",
+     "start": 74.777,
+     "end": 75.15
+    },
+    {
+     "word": "in",
+     "start": 75.15,
+     "end": 75.524
+    },
+    {
+     "word": "a",
+     "start": 75.524,
+     "end": 75.897
+    },
+    {
+     "word": "costume.",
+     "start": 75.897,
+     "end": 76.27
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "Now",
+     "start": 77.67,
+     "end": 78.055
+    },
+    {
+     "word": "a",
+     "start": 78.055,
+     "end": 78.441
+    },
+    {
+     "word": "genuine",
+     "start": 78.441,
+     "end": 78.826
+    },
+    {
+     "word": "file.",
+     "start": 78.826,
+     "end": 79.212
+    },
+    {
+     "word": "The",
+     "start": 79.212,
+     "end": 79.597
+    },
+    {
+     "word": "picture",
+     "start": 79.597,
+     "end": 79.983
+    },
+    {
+     "word": "paints",
+     "start": 79.983,
+     "end": 80.368
+    },
+    {
+     "word": "all",
+     "start": 80.368,
+     "end": 80.754
+    },
+    {
+     "word": "the",
+     "start": 80.754,
+     "end": 81.139
+    },
+    {
+     "word": "way",
+     "start": 81.139,
+     "end": 81.525
+    },
+    {
+     "word": "to",
+     "start": 81.525,
+     "end": 81.91
+    },
+    {
+     "word": "the",
+     "start": 81.91,
+     "end": 82.296
+    },
+    {
+     "word": "top.",
+     "start": 82.296,
+     "end": 82.681
+    },
+    {
+     "word": "Verdict?",
+     "start": 82.681,
+     "end": 83.067
+    },
+    {
+     "word": "Genuine",
+     "start": 83.067,
+     "end": 83.452
+    },
+    {
+     "word": "lossless.",
+     "start": 83.452,
+     "end": 83.838
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "Zoom",
+     "start": 85.238,
+     "end": 85.585
+    },
+    {
+     "word": "in,",
+     "start": 85.585,
+     "end": 85.933
+    },
+    {
+     "word": "and",
+     "start": 85.933,
+     "end": 86.28
+    },
+    {
+     "word": "SpectreGram",
+     "start": 86.28,
+     "end": 86.627
+    },
+    {
+     "word": "doesn't",
+     "start": 86.627,
+     "end": 86.975
+    },
+    {
+     "word": "stretch",
+     "start": 86.975,
+     "end": 87.322
+    },
+    {
+     "word": "the",
+     "start": 87.322,
+     "end": 87.67
+    },
+    {
+     "word": "picture",
+     "start": 87.67,
+     "end": 88.017
+    },
+    {
+     "word": "it",
+     "start": 88.017,
+     "end": 88.364
+    },
+    {
+     "word": "re-runs",
+     "start": 88.364,
+     "end": 88.712
+    },
+    {
+     "word": "the",
+     "start": 88.712,
+     "end": 89.059
+    },
+    {
+     "word": "analysis",
+     "start": 89.059,
+     "end": 89.406
+    },
+    {
+     "word": "on",
+     "start": 89.406,
+     "end": 89.754
+    },
+    {
+     "word": "just",
+     "start": 89.754,
+     "end": 90.101
+    },
+    {
+     "word": "that",
+     "start": 90.101,
+     "end": 90.449
+    },
+    {
+     "word": "slice,",
+     "start": 90.449,
+     "end": 90.796
+    },
+    {
+     "word": "at",
+     "start": 90.796,
+     "end": 91.143
+    },
+    {
+     "word": "full",
+     "start": 91.143,
+     "end": 91.491
+    },
+    {
+     "word": "detail.",
+     "start": 91.491,
+     "end": 91.838
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "Flip",
+     "start": 93.238,
+     "end": 93.605
+    },
+    {
+     "word": "on",
+     "start": 93.605,
+     "end": 93.972
+    },
+    {
+     "word": "the",
+     "start": 93.972,
+     "end": 94.339
+    },
+    {
+     "word": "phase",
+     "start": 94.339,
+     "end": 94.706
+    },
+    {
+     "word": "overlay,",
+     "start": 94.706,
+     "end": 95.073
+    },
+    {
+     "word": "and",
+     "start": 95.073,
+     "end": 95.44
+    },
+    {
+     "word": "the",
+     "start": 95.44,
+     "end": 95.807
+    },
+    {
+     "word": "colours",
+     "start": 95.807,
+     "end": 96.174
+    },
+    {
+     "word": "shift",
+     "start": 96.174,
+     "end": 96.542
+    },
+    {
+     "word": "with",
+     "start": 96.542,
+     "end": 96.909
+    },
+    {
+     "word": "the",
+     "start": 96.909,
+     "end": 97.276
+    },
+    {
+     "word": "sound's",
+     "start": 97.276,
+     "end": 97.643
+    },
+    {
+     "word": "phase.",
+     "start": 97.643,
+     "end": 98.01
+    },
+    {
+     "word": "The",
+     "start": 98.01,
+     "end": 98.377
+    },
+    {
+     "word": "palettes?",
+     "start": 98.377,
+     "end": 98.744
+    },
+    {
+     "word": "Pure",
+     "start": 98.744,
+     "end": 99.111
+    },
+    {
+     "word": "style.",
+     "start": 99.111,
+     "end": 99.478
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "Point",
+     "start": 102.03,
+     "end": 102.354
+    },
+    {
+     "word": "it",
+     "start": 102.354,
+     "end": 102.678
+    },
+    {
+     "word": "at",
+     "start": 102.678,
+     "end": 103.002
+    },
+    {
+     "word": "a",
+     "start": 103.002,
+     "end": 103.326
+    },
+    {
+     "word": "folder,",
+     "start": 103.326,
+     "end": 103.65
+    },
+    {
+     "word": "and",
+     "start": 103.65,
+     "end": 103.974
+    },
+    {
+     "word": "it",
+     "start": 103.974,
+     "end": 104.298
+    },
+    {
+     "word": "rates",
+     "start": 104.298,
+     "end": 104.622
+    },
+    {
+     "word": "the",
+     "start": 104.622,
+     "end": 104.946
+    },
+    {
+     "word": "whole",
+     "start": 104.946,
+     "end": 105.27
+    },
+    {
+     "word": "collection.",
+     "start": 105.27,
+     "end": 105.594
+    },
+    {
+     "word": "This",
+     "start": 105.594,
+     "end": 105.918
+    },
+    {
+     "word": "one?",
+     "start": 105.918,
+     "end": 106.242
+    },
+    {
+     "word": "Haunted",
+     "start": 106.242,
+     "end": 106.566
+    },
+    {
+     "word": "Hoarder",
+     "start": 106.566,
+     "end": 106.89
+    },
+    {
+     "word": "three",
+     "start": 106.89,
+     "end": 107.214
+    },
+    {
+     "word": "genuine,",
+     "start": 107.214,
+     "end": 107.538
+    },
+    {
+     "word": "two",
+     "start": 107.538,
+     "end": 107.862
+    },
+    {
+     "word": "in",
+     "start": 107.862,
+     "end": 108.186
+    },
+    {
+     "word": "costume.",
+     "start": 108.186,
+     "end": 108.51
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "And",
+     "start": 109.91,
+     "end": 110.181
+    },
+    {
+     "word": "you",
+     "start": 110.181,
+     "end": 110.452
+    },
+    {
+     "word": "can",
+     "start": 110.452,
+     "end": 110.723
+    },
+    {
+     "word": "hide",
+     "start": 110.723,
+     "end": 110.994
+    },
+    {
+     "word": "a",
+     "start": 110.994,
+     "end": 111.265
+    },
+    {
+     "word": "message",
+     "start": 111.265,
+     "end": 111.536
+    },
+    {
+     "word": "in",
+     "start": 111.536,
+     "end": 111.807
+    },
+    {
+     "word": "the",
+     "start": 111.807,
+     "end": 112.078
+    },
+    {
+     "word": "highs.",
+     "start": 112.078,
+     "end": 112.35
+    },
+    {
+     "word": "The",
+     "start": 112.35,
+     "end": 112.621
+    },
+    {
+     "word": "letters",
+     "start": 112.621,
+     "end": 112.892
+    },
+    {
+     "word": "are",
+     "start": 112.892,
+     "end": 113.163
+    },
+    {
+     "word": "cut",
+     "start": 113.163,
+     "end": 113.434
+    },
+    {
+     "word": "into",
+     "start": 113.434,
+     "end": 113.705
+    },
+    {
+     "word": "the",
+     "start": 113.705,
+     "end": 113.976
+    },
+    {
+     "word": "sound",
+     "start": 113.976,
+     "end": 114.247
+    },
+    {
+     "word": "itself.",
+     "start": 114.247,
+     "end": 114.518
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "word": "SpectreGram",
+     "start": 125.546,
+     "end": 125.96
+    },
+    {
+     "word": "built",
+     "start": 125.96,
+     "end": 126.373
+    },
+    {
+     "word": "spec-first",
+     "start": 126.373,
+     "end": 126.787
+    },
+    {
+     "word": "with",
+     "start": 126.787,
+     "end": 127.2
+    },
+    {
+     "word": "Kiro.",
+     "start": 127.2,
+     "end": 127.614
+    },
+    {
+     "word": "Free",
+     "start": 127.614,
+     "end": 128.027
+    },
+    {
+     "word": "on",
+     "start": 128.027,
+     "end": 128.441
+    },
+    {
+     "word": "GitHub,",
+     "start": 128.441,
+     "end": 128.854
+    },
+    {
+     "word": "for",
+     "start": 128.854,
+     "end": 129.268
+    },
+    {
+     "word": "Windows,",
+     "start": 129.268,
+     "end": 129.681
+    },
+    {
+     "word": "Linux,",
+     "start": 129.681,
+     "end": 130.095
+    },
+    {
+     "word": "and",
+     "start": 130.095,
+     "end": 130.508
+    },
+    {
+     "word": "Mac.",
+     "start": 130.508,
+     "end": 130.922
+    }
+   ]
+  }
+ ]
+}
