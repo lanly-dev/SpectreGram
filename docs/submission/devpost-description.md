@@ -149,5 +149,9 @@ Use the snipping tool, not the app's PNG export, which can exceed 5 MB. In order
 
 ## Demo video
 
-Public YouTube link. Put the fake-versus-genuine contrast and a `.kiro/` shot inside the
-review length printed on the form. See `demo-script.md`.
+https://www.youtube.com/watch?v=mLtPvLh_rKY (public, "SpectreGram demo").
+Script: `demo-script.md`.
+
+## Project page
+
+https://devpost.com/software/spectregram

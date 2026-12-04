@@ -46,4 +46,6 @@ letters out of the existing sound worked better. [YOU: your own lesson.]
 Downloads for Windows, Linux and macOS are on the GitHub Releases page (unsigned, so
 expect a first-launch warning). Source: https://github.com/lanly-dev/SpectreGram
 
+Demo video: https://www.youtube.com/watch?v=mLtPvLh_rKY · Devpost: https://devpost.com/software/spectregram
+
 The verdict is an estimate. Treat it as a hint, not proof.

@@ -12,6 +12,10 @@ is packaged locally and is not deployed as a hosted web app.
 
 Built for **Kiroween 2026** — the *Resurrection* category.
 
+**▶️ [Demo video](https://www.youtube.com/watch?v=mLtPvLh_rKY)** ·
+**[Devpost](https://devpost.com/software/spectregram)** ·
+**[Download](https://github.com/lanly-dev/SpectreGram/releases/latest)**
+
 ## 🧟 The resurrection
 Spek was the audiophile's x-ray: a desktop tool that showed you whether your
 "lossless" download was actually a transcoded MP3. Streaming killed the

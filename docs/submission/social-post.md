@@ -11,4 +11,4 @@
 
 [YOU: your favorite thing about Kiro and how it changed how you build, in one or two sentences.]
 
-Writing the spec first made me decide what "done" meant before any code existed. Source and downloads: https://github.com/lanly-dev/SpectreGram
+Writing the spec first made me decide what "done" meant before any code existed. Demo: https://www.youtube.com/watch?v=mLtPvLh_rKY · Source and downloads: https://github.com/lanly-dev/SpectreGram

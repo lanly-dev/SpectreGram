@@ -159,11 +159,16 @@ app + real audio files).
 - [x] Verdict text hedges every stated cutoff — the `≈` before the number is the "estimate" marker (the trailing "(estimate)" label was removed at the maintainer's request on 2026-11-19), asserted by a test over every verdict branch in `cutoff.ts`: each branch that names a cutoff contains `≈`, no branch may end in "(estimate)", and the too-short note still uses the word.
 
 ## Packaging checklist
-- [ ] Working desktop app access (public repository and a GitHub Release when
-  the installer is ready), plus MIT license and `/.kiro`.
-- [ ] Desktop installers on a GitHub Release (win NSIS / mac dmg / linux AppImage).
-- [ ] Demo video < 3 min, public YouTube: drop the fake FLAC → spectrogram → verdict lands; then the genuine file for contrast. Two files, one clear story.
-- [ ] Devpost description + Kiro-usage write-up.
+- [x] Working desktop app access: public repo (MIT, `/.kiro`) and the
+  published Release `1.0.0` — https://github.com/lanly-dev/SpectreGram/releases/latest
+- [x] Desktop builds on the Release: Windows NSIS installer + portable exe,
+  Linux AppImage, macOS DMG (Apple Silicon only). All unsigned.
+- [x] Demo video, public on YouTube: https://www.youtube.com/watch?v=mLtPvLh_rKY
+  ("SpectreGram demo", confirmed public 2026-12-03 via YouTube oEmbed; the
+  under-3-minutes length was not checked by the agent).
+- [~] Devpost project page: https://devpost.com/software/spectregram (Devpost
+  blocks automated checks, so the agent could not confirm its content or
+  whether it has been submitted). Drafts in `docs/submission/`.
 - [ ] Blog post (Bonus Blog prize) + one social post starting with `#KiroweenHackathon26`.
 
 ## Open decisions
@@ -276,3 +281,4 @@ Plan → Work → Assess → Compound. Lessons earned go into this file immediat
 - **Automated palette screenshots (2026-12-03, maintainer's ask):** test-only `SPECTREGRAM_SMOKE_SHOTS` mode in `electron/main.js` captures one 981×541 window shot per palette (title bar included, via a screen capture cropped to the window). `webContents.capturePage` and window capture both left the title bar out, so the screen-crop route was needed. Regenerated all six `docs/screenshots/color-*.png` from a renamed copy of a haunted track, so no song title shows. Usage in `DEV.md` → Screenshots.
 - **Docs refresh (2026-12-03):** brought the docs in line with the current state: six palettes (steering `product.md`, spec index, release notes), seven specs with `phase-view` in the spec index and `.kiro/SUMMARY.md` (commit count from `git rev-list`), the Ghost phase rule in `DEV.md` and `.kiro/TUNABLES.md`, submission-readiness task 4 marked done with the API evidence, and a superseded banner on the 2026-11-19 `REVIEW.md` snapshot. The published Release's own notes on GitHub still list four palettes; only the maintainer can edit them.
 - **Future work noted (2026-12-03, maintainer's ask):** parallel folder scanning. Options, constraints and the measure-first step are in the folder-report spec (out-of-scope section), README Future work and the Devpost draft. Nothing implemented.
+- **Links (2026-12-03):** demo video https://www.youtube.com/watch?v=mLtPvLh_rKY (public, confirmed via oEmbed) and Devpost https://devpost.com/software/spectregram (not checkable by the agent) added to README (below the title), the Devpost, blog and social drafts, the packaging checklist and task 7.
