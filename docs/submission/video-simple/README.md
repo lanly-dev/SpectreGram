@@ -15,11 +15,13 @@ the story act is drawn in code — no generated imagery.
    ```
 
    The file icons (a portrait document with a beamed double note and a label
-   band) and the streaming cloud are drawn from reference images as vector
-   shapes in `file_icon()` / `draw_cloud()`.
+   band, top corners removed) and the streaming cloud are drawn from
+   reference images as vector shapes in `file_icon()` / `draw_cloud()`.
+   The costume is a white ghost cloth (`ghost_sheet()`) draped over the
+   cover icon.
 
 2. **App act framing** — the app captures are reframed into a centered,
-   rounded focus rectangle (1728×972 at offset 96,54, radius 28) on a dark
+   rounded focus rectangle (1080×630 at offset 420,210, radius 24) on a dark
    backdrop with a soft shadow and border, using ffmpeg's `scale`/`pad`/
    `overlay` filters with a generated frame-overlay PNG (opaque backdrop,
    transparent rounded-rect window, border ring). The palette segment is a

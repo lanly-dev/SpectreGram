@@ -137,15 +137,20 @@ def label(d, cx, cy, text, sz, col, bold=True):
     d.text((cx - (box[2]-box[0])/2, cy - (box[3]-box[1])/2), text,
            font=f, fill=col)
 
-def file_icon(d, x, y, w, text, body, ink, fold, band_text):
-    """Audio-file icon in the classic format-logo style: portrait
-    document, folded corner, beamed double note, label band."""
+def file_icon(img, d, x, y, w, text, body, ink, fold, band_text):
+    """Audio-file icon: portrait document with the top corners removed
+    (deep rounding, no fold), beamed double note, label band."""
     h = int(w * 1.18)
     r = int(w * 0.045)
-    d.rounded_rectangle([x, y, x + w, y + h], r, fill=body)
-    f = int(w * 0.17)
-    d.polygon([(x + w - f, y + 2), (x + w - 2, y + f), (x + w - f, y + f)],
-              fill=fold)
+    top_r = int(w * 0.30)
+    m = Image.new('L', (int(w), int(h)), 0)
+    md = ImageDraw.Draw(m)
+    md.rounded_rectangle([0, 0, w, h], top_r, fill=255)
+    md.rectangle([0, top_r, w, h - r], fill=255)
+    md.rounded_rectangle([0, h - 2 * r, w, h], r, fill=255)
+    layer = Image.new('RGBA', (int(w), int(h)), body + (255,))
+    layer.putalpha(m)
+    img.paste(layer, (int(x), int(y)), layer)
     # beamed double eighth note
     h1 = (x + 0.35 * w, y + 0.60 * h)
     h2 = (x + 0.68 * w, y + 0.545 * h)
@@ -165,6 +170,71 @@ def file_icon(d, x, y, w, text, body, ink, fold, band_text):
     d.rectangle([x, y + h - bh, x + w, y + h - r], fill=ink)
     label(d, x + w / 2, y + h - bh / 2, text, int(bh * 0.6), band_text)
 
+def ghost_sheet(img, cx, top, w, tilt=0.0, h=None):
+    """A white ghost cloth draped over the file: shallow dome top,
+    straight sides, flat bottom edge, two black eye holes.
+    tilt (0..1) rotates it as the costume slips."""
+    if h is None:
+        h = int(w * 0.80)
+    pad = 34
+    size = (w + 2 * pad, h + 2 * pad)
+    mask = Image.new('L', size, 0)
+    md = ImageDraw.Draw(mask)
+    x0, y0, x1, y1 = pad, pad, pad + w, pad + h
+    cap = int(w * 0.30)
+    md.pieslice([x0, y0, x1, y0 + 2 * cap], 180, 360, fill=255)
+    md.rectangle([x0, y0 + cap, x1, y1], fill=255)
+    sw = w / 5
+    sheet = Image.new('RGBA', size, (240, 242, 248, 255))
+    sheet.putalpha(mask)
+    sd = ImageDraw.Draw(sheet)
+    for fx_ in (0.30, 0.70):
+        lx = x0 + w * fx_
+        sd.line([lx, y0 + int(w * 0.30) + 24, lx, y1 - 12],
+                fill=(213, 219, 231, 255), width=5)
+    for sgn in (-1, 1):
+        ex = pad + w / 2 + sgn * w * 0.145
+        ey = y0 + h * 0.36
+        sd.ellipse([ex - w * 0.038, ey - w * 0.052, ex + w * 0.038,
+                    ey + w * 0.052], fill=(16, 20, 32, 255))
+    if tilt:
+        sheet = sheet.rotate(tilt * 9, resample=Image.BICUBIC,
+                             center=(pad + w / 2, pad + h / 2))
+    shadow = Image.new('RGBA', size, (0, 0, 0, 255))
+    shadow.putalpha(mask.point(lambda a: int(a * 0.35)))
+    if tilt:
+        shadow = shadow.rotate(tilt * 9, resample=Image.BICUBIC,
+                               center=(pad + w / 2, pad + h / 2))
+    px, py = int(cx - w / 2 - pad), int(top - pad)
+    img.paste(shadow, (px + 5, py + 9), shadow)
+    img.paste(sheet, (px, py), sheet)
+    return img
+
+def dome_mask(img, cx, cy, w, tilt=0.0):
+    """The original black mask with white eye dots, reshaped: a domed
+    top (ghost-head silhouette) instead of a flat ellipse."""
+    h = int(w * 0.72)
+    pad = 26
+    size = (w + 2 * pad, h + 2 * pad)
+    layer = Image.new('RGBA', size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    x0, y0, x1, y1 = pad, pad, pad + w, pad + h
+    ld.pieslice([x0, y0, x1, y0 + w], 180, 360, fill=(16, 20, 32, 255))
+    ld.rectangle([x0, y0 + w / 2, x1, y1], fill=(16, 20, 32, 255))
+    ld.ellipse([x0, y1 - w * 0.18, x1, y1 + w * 0.18],
+               fill=(16, 20, 32, 255))
+    for sgn in (-1, 1):
+        ex = pad + w / 2 + sgn * w * 0.24
+        ey = y0 + h * 0.52
+        r = w * 0.088
+        ld.ellipse([ex - r, ey - r, ex + r, ey + r],
+                   fill=(232, 236, 244, 255))
+    if tilt:
+        layer = layer.rotate(tilt * 9, resample=Image.BICUBIC,
+                             center=(pad + w / 2, pad + h / 2))
+    img.paste(layer, (int(cx - w / 2 - pad), int(cy - h / 2 - pad)), layer)
+    return img
+
 def scene_hook(t):
     """Opening gag (replaces the old text hook): a FLAC in a costume."""
     img = Image.new('RGB', (W, H), BG)
@@ -175,19 +245,16 @@ def scene_hook(t):
     sway = math.sin(t * 1.6) * 6
     drop = (1 - ease_out_back(t / 0.65)) * -150
     # dull MP3 icon underneath, revealed as the cover slips near the end
-    file_icon(d, fx, fy, fs, 'MP3', (156, 162, 176), (84, 90, 104),
+    file_icon(img, d, fx, fy, fs, 'MP3', (156, 162, 176), (84, 90, 104),
               (128, 134, 148), (216, 220, 230))
     slip = ease((t - 3.5) / 1.2) * 92
     ox, oy = sway - slip * 0.35, -slip + drop
-    file_icon(d, fx + ox, fy + oy, fs, 'FLAC', (246, 231, 199), (112, 88, 60),
+    file_icon(img, d, fx + ox, fy + oy, fs, 'FLAC', (246, 231, 199), (112, 88, 60),
               (216, 184, 120), (246, 231, 199))
-    mx, my = fx + fs/2 + ox, fy + 195 + oy
-    tilt = slip / 92.0  # 0..1 as the cover slips: the mask droops with it
-    d.ellipse([mx - 150, my - 62, mx + 150, my + 62], fill=INK)
-    for sgn in (-1, 1):
-        droop = tilt * 34 if sgn < 0 else -tilt * 12
-        d.ellipse([mx + sgn*72 - 26, my - 24 + droop, mx + sgn*72 + 26,
-                   my + 24 + droop], fill=(232, 236, 244))
+    tilt = slip / 92.0  # 0..1 as the cover slips: the costume slips too
+    img = ghost_sheet(img, fx + fs/2 + ox, fy - 10 + oy, int(fs * 1.02),
+                      tilt, h=int(fs * 0.96))
+    d = ImageDraw.Draw(img)
     # sparkles of pride while the costume still looks convincing
     sparkle_burst(d, fx + 30, fy + 10, 1.15, t)
     sparkle_burst(d, fx + fs - 10, fy + 150, 1.95, t)
@@ -278,19 +345,17 @@ def scene_doubt(t):
     fx, fy, fs = 730, 260, 460
     fx += int((1 - ease_out(lt / 0.7)) * 560)
     # dull MP3 icon underneath
-    file_icon(d, fx, fy, fs, 'MP3', (156, 162, 176), (84, 90, 104),
+    file_icon(img, d, fx, fy, fs, 'MP3', (156, 162, 176), (84, 90, 104),
               (128, 134, 148), (216, 220, 230))
     # shiny FLAC icon that slides off at 'costume' 29.56 (local 8.96)
     slide = ease((lt - 8.9) / 1.1)
     ox, oy = slide * 620, -slide * 260
-    file_icon(d, fx + ox, fy + oy, fs, 'FLAC', (246, 231, 199), (112, 88, 60),
+    file_icon(img, d, fx + ox, fy + oy, fs, 'FLAC', (246, 231, 199), (112, 88, 60),
               (216, 184, 120), (246, 231, 199))
-    # domino mask on the cover icon
-    mx, my = fx + fs/2 + ox, fy + 195 + oy
-    d.ellipse([mx - 150, my - 62, mx + 150, my + 62], fill=INK)
-    for sgn in (-1, 1):
-        d.ellipse([mx + sgn*72 - 26, my - 24, mx + sgn*72 + 26, my + 24],
-                  fill=(232, 236, 244))
+    # ghost cloth draped on the cover icon
+    img = ghost_sheet(img, fx + fs/2 + ox, fy - 10 + oy, int(fs * 1.02),
+                      slide * 0.6, h=int(fs * 0.96))
+    d = ImageDraw.Draw(img)
     # question mark pulses over the suspect file; worried ghost, and a
     # sweat drop once the costume comes off
     if lt < 8.9:
