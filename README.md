@@ -139,6 +139,8 @@ See `AGENTS.md` for the full build log, open decisions, and acceptance status.
   those steps and running several files at once could use the idle CPU cores.
   Memory is the real limit, since one decoded 7-minute track takes about 250 MB.
 - **Signed builds.** The installers are unsigned, so SmartScreen and Gatekeeper warn.
+
 ## 🦇 License
+
 MIT — see [LICENSE](./LICENSE). Spek is GPL-3.0 and is **not** a dependency of
 this codebase; only its concept is referenced.

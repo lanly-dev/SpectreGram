@@ -4,6 +4,10 @@
 > sections after it are the other Devpost fields. Category: **Resurrection**. Nothing
 > here has been submitted. Items marked [MAINTAINER] are facts only you know.
 
+## Project name
+
+SpectreGram - revival of Spek
+
 ## Elevator pitch (190 characters)
 
 SpectreGram, a haunted revival of Spek: drop in a "lossless" file and get its spectrogram plus an estimate of whether it is real or a low-bitrate MP3 in disguise. Built spec-first with Kiro.
@@ -155,3 +159,7 @@ Script: `demo-script.md`.
 ## Project page
 
 https://devpost.com/software/spectregram
+
+## Thank you
+
+Thank you to the Kiro team for the free Kiro credits that made this Kiroween 2026 project possible.
