@@ -20,8 +20,7 @@ SpectreGram, a haunted revival of Spek: drop in a "lossless" file and get its sp
 
 <!-- Devpost ignores HTML width/centering, so the icon is baked into a wide, transparent banner (700x130) with the ghost centered. -->
 
-**Spek showed whether your "lossless" files were fake. SpectreGram brings it back as a
-haunted desktop app that does the checking for you, across a whole folder.**
+**[Spek](https://www.spek.cc/) showed whether your "lossless" files were fake. SpectreGram brings it back as a haunted desktop app that does the checking for you, across a whole folder.**
 
 **Who it's for:** anyone with a ripped or downloaded music library who wants to know
 which "FLAC" files are really lossless. **Why it matters:** the checking is slow and
@@ -43,7 +42,7 @@ of honor.
 
 Then came the doubt. That "FLAC" you downloaded might really be a low-bitrate
 MP3 someone had re-saved — a lossy file wearing a lossless costume. So people
-checked, and the tool I knew was Spek. You opened a file, looked at its
+checked, and the tool I knew was [Spek](https://www.spek.cc/). You opened a file, looked at its
 spectrogram, and watched for a hard cutoff where the sound just stops. I used
 it by hand, file after file.
 
@@ -52,7 +51,7 @@ lost my momentum on that long, boring job of checking everything. I kept
 putting it off. I still have plenty left to check.
 
 So I wanted to resurrect it: could a Kiro agent help me build something like
-Spek — and also automate the boring part, and add some fun?
+[Spek](https://www.spek.cc/) — and also automate the boring part, and add some fun?
 
 ## What it does
 
@@ -116,53 +115,39 @@ FFT is the MIT-licensed `fft.js`, and decoding is the browser's own `decodeAudio
 - Some features (zoom, the export panel, the About card, the Halloween styling) were
   built without a Kiro spec. The Kiro write-up lists them.
 - The Linux and macOS builds come from GitHub Actions and were not launched by the
-  maintainer. The macOS build is Apple Silicon only. [MAINTAINER: edit if you test them.]
+  maintainer. The macOS build is Apple Silicon only.
 - Builds are unsigned, so SmartScreen or Gatekeeper will warn on first launch.
 - Future work: faster folder scans by running files in parallel, a much smaller download, broader calibration, and signed builds.
 
-## Pre-existing code and assets disclosure
+## Thank you
 
-- New project, first commit 2026-11-06, inside the submission period.
-- Libraries: `fft.js` (MIT), Electron, Vite, TypeScript, Vitest.
-- The app icon and the idle-screensaver video are AI-generated artwork made for this
-  project. [MAINTAINER: confirm the tools used and that you have the rights.]
-- The drumroll is synthesized in code. No third-party audio ships.
+Thank you to the Kiro team for the free Kiro credits that made this Kiroween 2026 project possible.
 
 ---
-
 ## Built with (up to 25 tags)
 
-`Kiro`, `TypeScript`, `Vite`, `Electron`, `electron-builder`, `HTML5 Canvas`,
-`Web Audio API`, `Web Workers`, `fft.js`, `Vitest`, `CSS`, `GitHub Actions`
+electron
+fft.js
+html5
+kiro
+typescript
+vite
+vitest
+web-audio-api
 
 ## Try it out links
 
 1. https://github.com/lanly-dev/SpectreGram/releases/tag/1.0.0 (downloads for Windows, Linux and macOS)
 2. https://github.com/lanly-dev/SpectreGram (source, MIT)
 
-## Image gallery (JPG/PNG/GIF, 5 MB max each, 3:2 ratio)
-
-Use the snipping tool, not the app's PNG export, which can exceed 5 MB. In order:
-
-1. The fake FLAC with the COSTUME stamp (this becomes the thumbnail).
-2. The genuine file and its verdict.
-3. The folder-report rating reveal.
-4. A zoomed view with the phase overlay on.
-5. A spectral message showing in a spectrogram.
-6. The `.kiro/specs/` folder, so Kiro is visible on the project page.
-
 ## Demo video
 
-https://www.youtube.com/watch?v=mLtPvLh_rKY (public, "SpectreGram demo").
-Script: `demo-script.md`.
+https://www.youtube.com/watch?v=mLtPvLh_rKY
 
 ## Project page
 
 https://devpost.com/software/spectregram
 
-## Thank you
-
-Thank you to the Kiro team for the free Kiro credits that made this Kiroween 2026 project possible.
 
 ---
 
