@@ -1,4 +1,4 @@
-﻿# AGENTS.md — SpectreGram
+# AGENTS.md — SpectreGram
 
 Kiroween 2026 entry — **Resurrection**. Read this file first in every session on this project.
 
@@ -164,8 +164,9 @@ app + real audio files).
 - [x] Desktop builds on the Release: Windows NSIS installer + portable exe,
   Linux AppImage, macOS DMG (Apple Silicon only). All unsigned.
 - [x] Demo video, public on YouTube: https://www.youtube.com/watch?v=mLtPvLh_rKY
-  ("SpectreGram demo", confirmed public 2026-12-03 via YouTube oEmbed; the
-  under-3-minutes length was not checked by the agent).
+  ("SpectreGram demo", confirmed public 2026-12-03 via YouTube oEmbed). Length
+  2:13 per the maintainer's video build commit `2d303d2`; the agent did not
+  time the upload.
 - [~] Devpost project page: https://devpost.com/software/spectregram (Devpost
   blocks automated checks, so the agent could not confirm its content or
   whether it has been submitted). Drafts in `docs/submission/`.
