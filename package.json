@@ -77,11 +77,11 @@
         "fft.js": "4.0.4"
     },
     "devDependencies": {
-        "electron": "45.3.4",
+        "electron": "45.6.1",
         "electron-builder": "26.18.0",
         "typescript": "7.0.2",
-        "vite": "8.3.8",
-        "vitest": "5.1.1"
+        "vite": "8.4.1",
+        "vitest": "5.1.2"
     },
     "scripts": {
         "start": "npm run build && electron .",
