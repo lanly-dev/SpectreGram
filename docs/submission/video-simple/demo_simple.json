@@ -4,7 +4,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "duration": "133.446s",
+  "duration": "133.000s",
   "background": "#000000"
  },
  "assets": {
@@ -291,7 +291,7 @@
       "height": 1080
      },
      "start": "125.146s",
-     "duration": "8.300s"
+     "duration": "7.854s"
     }
    ]
   },
