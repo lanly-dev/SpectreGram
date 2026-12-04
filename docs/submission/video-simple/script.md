@@ -23,4 +23,4 @@ Applies to both the sharp cut and the AI-style cut (identical audio).
 
 [1:49] And you can hide a message in the highs. The letters are cut into the sound itself.
 
-[2:05] SpectreGram — built spec-first with Kiro. Free on GitHub, for Windows, Linux, and Mac.
+[2:05] SpectreGram — built spec-first with Kiro. On GitHub, for Windows, Linux, and Mac.

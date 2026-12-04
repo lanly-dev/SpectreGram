@@ -1510,67 +1510,62 @@
     {
      "word": "SpectreGram",
      "start": 125.546,
-     "end": 125.96
+     "end": 126.024
     },
     {
      "word": "built",
-     "start": 125.96,
-     "end": 126.373
+     "start": 126.024,
+     "end": 126.502
     },
     {
      "word": "spec-first",
-     "start": 126.373,
-     "end": 126.787
+     "start": 126.502,
+     "end": 126.98
     },
     {
      "word": "with",
-     "start": 126.787,
-     "end": 127.2
+     "start": 126.98,
+     "end": 127.458
     },
     {
      "word": "Kiro.",
-     "start": 127.2,
-     "end": 127.614
+     "start": 127.458,
+     "end": 127.936
     },
     {
-     "word": "Free",
-     "start": 127.614,
-     "end": 128.027
-    },
-    {
-     "word": "on",
-     "start": 128.027,
-     "end": 128.441
+     "word": "On",
+     "start": 127.936,
+     "end": 128.414
     },
     {
      "word": "GitHub,",
-     "start": 128.441,
-     "end": 128.854
+     "start": 128.414,
+     "end": 128.892
     },
     {
      "word": "for",
-     "start": 128.854,
-     "end": 129.268
+     "start": 128.892,
+     "end": 129.37
     },
     {
      "word": "Windows,",
-     "start": 129.268,
-     "end": 129.681
+     "start": 129.37,
+     "end": 129.848
     },
     {
      "word": "Linux,",
-     "start": 129.681,
-     "end": 130.095
+     "start": 129.848,
+     "end": 130.326
     },
     {
      "word": "and",
-     "start": 130.095,
-     "end": 130.508
+     "start": 130.326,
+     "end": 130.804
     },
     {
      "word": "Mac.",
-     "start": 130.508,
-     "end": 130.922
+     "start": 130.804,
+     "end": 131.282
     }
    ]
   }
