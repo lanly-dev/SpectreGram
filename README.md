@@ -14,6 +14,7 @@ Built for **Kiroween 2026** — the *Resurrection* category.
 
 **▶️ [Demo video](https://www.youtube.com/watch?v=mLtPvLh_rKY)** ·
 **[Devpost](https://devpost.com/software/spectregram)** ·
+**[Blog post](https://builder.aws.com/content/3MrTyxwMvW6GR35Bn8vJvZHzfAI/spectregram-haunted-lossless-audio-checker-kiroween-2026)** ·
 **[Download](https://github.com/lanly-dev/SpectreGram/releases/latest)**
 
 ## 🧟 The resurrection

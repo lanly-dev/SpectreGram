@@ -1,6 +1,6 @@
-# SpectreGram: a haunted lossless-audio spectrogram checker for Kiroween 2026
+# SpectreGram: a haunted lossless-audio spectrogram checker for Kiroween 2026 [at most 60 characters]
 
-> Streaming made checking music quality a forgotten hobby. I brought it back as a desktop app that spots MP3s disguised as FLAC, scans whole folders, and has a few Halloween tricks.
+> Streaming made checking music quality a forgotten hobby. I revived it: a desktop app that spots MP3s posing as FLAC, scans folders, and has Halloween tricks. [at most 160 charactes]
 
 ## The collection we used to brag about
 
@@ -11,6 +11,8 @@ Then came the doubt. That "FLAC" you downloaded might really be a low-bitrate MP
 I did that by hand, file after file. Then streaming took over, nobody cared about their collection anymore, and I lost my momentum. I kept putting it off. I still have plenty of files left to check.
 
 So for Kiroween I asked a question: could a Kiro agent help me build something like Spek, and also automate the boring part and add some fun?
+
+[Image]
 
 ## Meet SpectreGram
 

@@ -208,4 +208,4 @@ None. This is a new project; the first commit was on 2026-11-06. It uses open-so
 
 ## Bonus prizes
 
-- **Blog post:** https://builder.aws.com/content/3MrTyxwMvW6GR35Bn8vJvZHzfAI/spectregram-a-haunted-lossless-audio-spectrogram-checker-for-kiroween-2026
+- **Blog post:** https://builder.aws.com/content/3MrTyxwMvW6GR35Bn8vJvZHzfAI/spectregram-haunted-lossless-audio-checker-kiroween-2026

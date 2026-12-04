@@ -170,7 +170,8 @@ app + real audio files).
 - [~] Devpost project page: https://devpost.com/software/spectregram (Devpost
   blocks automated checks, so the agent could not confirm its content or
   whether it has been submitted). Drafts in `docs/submission/`.
-- [ ] Blog post (Bonus Blog prize) + one social post starting with `#KiroweenHackathon26`.
+- [x] Blog post (Bonus Blog prize), public on AWS Builder Center, published 2026-12-01, ends with "This post is part of the Kiroween 2026 hackathon": https://builder.aws.com/content/3MrTyxwMvW6GR35Bn8vJvZHzfAI/spectregram-haunted-lossless-audio-checker-kiroween-2026
+- [ ] One social post starting with `#KiroweenHackathon26`.
 
 ## Open decisions
 1. ~~Name final?~~ **DECIDED 2026-11-06: SpectreGram** (collision check run, see Status).
