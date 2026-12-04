@@ -1,51 +1,49 @@
-# Blog post — DRAFT
+# SpectreGram: a haunted lossless-audio spectrogram checker for Kiroween 2026
 
-> Draft for the maintainer to publish on a third-party platform (for example dev.to or
-> Medium) **before Dec 4, 2026, 2:00 PM PT**. It must be public and must mention the
-> Kiroween 2026 hackathon. Then add the post URL to the Devpost form. Edit it into your
-> own voice. The sentences marked [YOU] need your own experience.
+> Streaming made checking music quality a forgotten hobby. I brought it back as a desktop app that spots MP3s disguised as FLAC, scans whole folders, and has a few Halloween tricks.
 
----
+## The collection we used to brag about
 
-# I brought Spek back as a haunted desktop app (Kiroween 2026)
+In the 2000s, everybody I knew built a music collection by hand. We ripped our own CDs, traded albums and burned mixes. Half the fun was bragging: how many albums you had, how well organized the folders were, and above all how good the quality was. A "lossless" folder was a badge of honor.
 
-*This post is part of the Kiroween 2026 hackathon, Resurrection category.*
+Then came the doubt. That "FLAC" you downloaded might really be a low-bitrate MP3 someone had re-saved: a lossy file wearing a lossless costume. So we checked. The tool I knew was **Spek**. You opened a file, looked at the spectrogram and watched for a hard edge where the sound just stops. A 128 kbps MP3 leaves a shelf near 16 kHz. A real lossless file goes much higher.
 
-You download an album as FLAC. Is it really lossless, or an MP3 that someone re-saved?
-Spek used to answer that: it drew a spectrogram, and you looked for where the sound
-stopped. A low-bitrate MP3 leaves a hard shelf near 16 kHz. A real lossless file
-reaches much higher.
+I did that by hand, file after file. Then streaming took over, nobody cared about their collection anymore, and I lost my momentum. I kept putting it off. I still have plenty of files left to check.
 
-Spek is GPL-3.0 and its world of local music libraries is fading. I rebuilt the idea
-from scratch as **SpectreGram**, a desktop app (Electron). It is MIT licensed and shares
-no code with Spek.
+So for Kiroween I asked a question: could a Kiro agent help me build something like Spek, and also automate the boring part and add some fun?
 
-## What it adds
+## Meet SpectreGram
 
-The original showed the graph and left the reading to you. SpectreGram estimates the
-cutoff and gives a verdict, always labelled an estimate. A heuristic can be fooled by a
-legitimately filtered master, and I did not want the app to pretend otherwise.
+**SpectreGram** is a desktop app for Windows, Linux and macOS. Drop in an audio file and it draws the full-track spectrogram, estimates where the real cutoff sits, and stamps the file **GENUINE** or **COSTUME**. The verdict is always labelled an **estimate**. A legitimately filtered master can fool it, and I didn't want the app to pretend otherwise.
 
-It also zooms by re-analysing the audio, scans a whole folder for a collector rating,
-overlays phase on the same graph, and can write a short message into a new WAV so the
-words appear in its spectrogram. Everything runs locally.
+What the original never had:
 
-## Building it with Kiro
+* **Folder report.** Point it at a folder and it checks every file, including subfolders. A drumroll builds, you click Reveal, and your collection gets a rating from "Crypt Keeper" to "Costume Party Noob". You can save the results as a Markdown report. This is the job I kept putting off, done for me.
+* **Zoom that re-analyses.** Zoom into any moment, and the audio is recomputed at full detail rather than stretched.
+* **Spectral message.** Write a short phrase into a new WAV so the words appear in its spectrogram. Your original file is never touched.
+* **A haunted look.** A ghost playhead, verdict stamps, spooky palettes and a ghost on the empty screen.
 
-I wrote the requirements and design for each feature in `.kiro/specs/` before the code,
-and kept project rules in steering files. A SessionStart hook reminded every agent
-session of the clean-room and privacy rules. [YOU: one concrete moment where a spec or a
-review changed the result, for example the review that caught the cutoff edge case.]
+Everything runs on your machine. There are no uploads and no accounts.
 
-Two things went wrong in ways worth sharing. My first spectral-message designs added
-sound to the track, and they sounded bad and barely showed over real music. Cutting the
-letters out of the existing sound worked better. [YOU: your own lesson.]
+## Building it spec-first with Kiro
+
+I wrote each feature as a spec before writing code: requirements, design and tasks, stored in `.kiro/specs/`. Steering files held the rules that never change. They locked a simple stack (vanilla TypeScript, Vite, Canvas 2D, a Web Worker) and a clean-room rule. Spek is GPL-3.0 and SpectreGram is MIT, so I reimplemented the idea and never copied its code. A hook reminded every agent session of those rules.
+
+Kiro workflows ran design, code and review loops. One review caught a real bug where the cutoff detector ignored sound that reached the very top of the spectrum, which is exactly the case a genuine file produces. A test now guards it.
+
+## What went wrong
+
+The spectral message took the most tries. My first versions _added_ sound to the track to draw the letters. They looked fine in the picture, but listening to them made my ears feel bad, and the softer versions barely showed over real music. The fix was to stop adding sound and cut the letters _out of_ the music instead. It sounds natural, and the words show up clearly. A built-in check refuses any result that would change the file's verdict.
+
+Writing the spec first also made me decide what "done" meant before any code existed. "Every verdict says estimate" became a test, not a promise.
 
 ## Try it
 
-Downloads for Windows, Linux and macOS are on the GitHub Releases page (unsigned, so
-expect a first-launch warning). Source: https://github.com/lanly-dev/SpectreGram
+SpectreGram is free and open source under the MIT license.
 
-Demo video: https://www.youtube.com/watch?v=mLtPvLh_rKY · Devpost: https://devpost.com/software/spectregram
+* Download for Windows, Linux and macOS: https://github.com/lanly-dev/SpectreGram/releases/tag/1.0.0
+* Source code: https://github.com/lanly-dev/SpectreGram
 
-The verdict is an estimate. Treat it as a hint, not proof.
+The builds are unsigned, so expect a warning the first time you open them. Now go find out what your collection is really made of.
+
+_This post is part of the **Kiroween 2026** hackathon, Resurrection category._
